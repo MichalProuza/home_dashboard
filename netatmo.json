@@ -1,20 +1,20 @@
 {
-  "updated": "2026-11-29T11:00:46.912798+00:00",
+  "updated": "2026-11-29T13:00:47.628122+00:00",
   "error": null,
   "modules": [
     {
       "name": "Indoor",
       "data": {
-        "time_utc": 1795949750,
-        "Temperature": 22.4,
-        "CO2": 1094,
-        "Humidity": 37,
-        "Noise": 65,
-        "Pressure": 1037.1,
-        "AbsolutePressure": 982.4,
+        "time_utc": 1795957024,
+        "Temperature": 22.7,
+        "CO2": 1668,
+        "Humidity": 38,
+        "Noise": 59,
+        "Pressure": 1036.7,
+        "AbsolutePressure": 982,
         "min_temp": 20.7,
-        "max_temp": 22.4,
-        "date_max_temp": 1795949143,
+        "max_temp": 23,
+        "date_max_temp": 1795951871,
         "date_min_temp": 1795915984,
         "temp_trend": "stable",
         "pressure_trend": "stable"
@@ -23,7 +23,7 @@
     {
       "name": "NAModule3",
       "data": {
-        "time_utc": 1795949738,
+        "time_utc": 1795957018,
         "Rain": 0,
         "sum_rain_1": 0,
         "sum_rain_8": 0,
@@ -33,34 +33,18 @@
     {
       "name": "Outdoor Module",
       "data": {
-        "time_utc": 1795949725,
-        "Temperature": -1.1,
-        "Humidity": 83,
+        "time_utc": 1795957005,
+        "Temperature": -0.3,
+        "Humidity": 79,
         "min_temp": -8.5,
-        "max_temp": -1.1,
-        "date_max_temp": 1795949725,
+        "max_temp": -0.1,
+        "date_max_temp": 1795954596,
         "date_min_temp": 1795932653,
-        "temp_trend": "up"
+        "temp_trend": "stable"
       }
     }
   ],
   "noise": [
-    {
-      "t": 1795864546,
-      "v": 68
-    },
-    {
-      "t": 1795866346,
-      "v": 63
-    },
-    {
-      "t": 1795868146,
-      "v": 52
-    },
-    {
-      "t": 1795869946,
-      "v": 52
-    },
     {
       "t": 1795871746,
       "v": 55
@@ -236,6 +220,22 @@
     {
       "t": 1795949146,
       "v": 70
+    },
+    {
+      "t": 1795950946,
+      "v": 63
+    },
+    {
+      "t": 1795952746,
+      "v": 58
+    },
+    {
+      "t": 1795954546,
+      "v": 55
+    },
+    {
+      "t": 1795956346,
+      "v": 58
     }
   ]
 }
