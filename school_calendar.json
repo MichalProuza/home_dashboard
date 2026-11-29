@@ -1,14 +1,7 @@
 {
-  "updated": "2026-11-28T13:53:34.748378+00:00",
+  "updated": "2026-11-29T04:00:44.666400+00:00",
   "error": null,
   "events": [
-    {
-      "title": "ZŠ, MŠ - rozsvícení vánočního stromu",
-      "date": "2026-11-28",
-      "time": "16:30",
-      "location": "Základní škola, Vranov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-ms-rozsviceni-vanocniho-stromu-551_353cs.html"
-    },
     {
       "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
       "date": "2026-12-03",
@@ -36,6 +29,13 @@
       "time": "08:30",
       "location": "Jezírko",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-jezirko-sojci-lumparny-3rocnik-475_287cs.html"
+    },
+    {
+      "title": "MŠ - Besídka pro rodiče SOVIĆKY",
+      "date": "2026-12-09",
+      "time": "16:00",
+      "location": "MŠ - třída Soviček",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-pro-rodice-sovicky-497_299cs.html"
     }
   ]
 }
