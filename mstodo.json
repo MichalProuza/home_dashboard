@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T13:00:53.791828+00:00",
+  "updated": "2026-12-02T15:00:51.887910+00:00",
   "error": null,
   "list": "Vranov",
   "tasks": [
@@ -225,6 +225,16 @@
     },
     {
       "title": "R5 deal",
+      "due": null,
+      "important": false
+    },
+    {
+      "title": "Neperlivá magnesia 2 balení",
+      "due": null,
+      "important": false
+    },
+    {
+      "title": "kafe alza",
       "due": null,
       "important": false
     }
