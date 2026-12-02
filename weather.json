@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-02T05:20:45.345864+00:00",
+  "updated": "2026-12-02T05:30:43.165844+00:00",
   "error": null,
   "current": {
-    "time": "2026-12-02T06:15",
+    "time": "2026-12-02T06:30",
     "interval": 900,
     "temperature_2m": -7.6,
     "weather_code": 3,
