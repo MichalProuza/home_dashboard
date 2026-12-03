@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-03T07:00:48.013569+00:00",
+  "updated": "2026-12-03T09:00:48.156542+00:00",
   "error": null,
   "modules": [
     {
       "name": "Indoor",
       "data": {
-        "time_utc": 1796280887,
-        "Temperature": 22.2,
-        "CO2": 956,
+        "time_utc": 1796288162,
+        "Temperature": 22.1,
+        "CO2": 828,
         "Humidity": 31,
-        "Noise": 42,
-        "Pressure": 1038.9,
-        "AbsolutePressure": 984.1,
+        "Noise": 38,
+        "Pressure": 1040,
+        "AbsolutePressure": 985.1,
         "min_temp": 20.7,
         "max_temp": 22.2,
         "date_max_temp": 1796280166,
@@ -23,7 +23,7 @@
     {
       "name": "NAModule3",
       "data": {
-        "time_utc": 1796280875,
+        "time_utc": 1796288156,
         "Rain": 0,
         "sum_rain_1": 0,
         "sum_rain_8": 0,
@@ -33,9 +33,9 @@
     {
       "name": "Outdoor Module",
       "data": {
-        "time_utc": 1796280869,
-        "Temperature": -7.5,
-        "Humidity": 87,
+        "time_utc": 1796288149,
+        "Temperature": -7.1,
+        "Humidity": 88,
         "min_temp": -7.6,
         "max_temp": -6.8,
         "date_max_temp": 1796252569,
@@ -45,22 +45,6 @@
     }
   ],
   "noise": [
-    {
-      "t": 1796195747,
-      "v": 44
-    },
-    {
-      "t": 1796197547,
-      "v": 43
-    },
-    {
-      "t": 1796199347,
-      "v": 38
-    },
-    {
-      "t": 1796201147,
-      "v": 46
-    },
     {
       "t": 1796202947,
       "v": 44
@@ -235,7 +219,23 @@
     },
     {
       "t": 1796280347,
-      "v": 49
+      "v": 48
+    },
+    {
+      "t": 1796282147,
+      "v": 44
+    },
+    {
+      "t": 1796283947,
+      "v": 44
+    },
+    {
+      "t": 1796285747,
+      "v": 42
+    },
+    {
+      "t": 1796287547,
+      "v": 38
     }
   ]
 }
