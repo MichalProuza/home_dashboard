@@ -135,3 +135,13 @@ Nasazení (stačí jednou, kód se mění zřídka):
 - **Nový obsah**: push/merge do `main` → Cloudflare Pages se **sám** redeployne.
   Jen po změně env proměnných je nutný ruční redeploy.
 - **WARP/device politiky** na iPad Air 1 (iOS 12) nepoběží — proto IP bypass.
+
+### Kiosk nemá data — co znamená hláška pod „chyba načítání…“
+- `HTTP 502 – data nedostupná (HTTP 401)` (nebo 403) → **`GH_DATA_TOKEN`
+  vypršel / je neplatný** → nový token (Contents: Read-only) + redeploy.
+- `HTTP 500 – chybí GH_DATA_TOKEN` → proměnná v Pages chybí (nebo chybí redeploy).
+- `server nedostupný (síť / Cloudflare Access)` / `odpověď není JSON` →
+  požadavek skončil na přihlášení Access → **změnila se domácí IP** (aktualizuj
+  Bypass politiku), nebo iPad nemá síť.
+- Ověření z libovolného přihlášeného prohlížeče:
+  `https://dashboard.prouza.co.uk/api/data/weather.json` má vrátit JSON.

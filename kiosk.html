@@ -268,9 +268,27 @@ function esc(s) {
 
 function fetchJson(url) {
   return fetch(url, { cache: 'no-store' }).then(function (res) {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
+    if (!res.ok) {
+      // Pages Function vrací {"error": "..."} — ukázat důvod přímo na kiosku
+      return res.text().then(function (t) {
+        var msg = 'HTTP ' + res.status;
+        try { var j = JSON.parse(t); if (j && j.error) msg += ' – ' + j.error; } catch (e) {}
+        throw new Error(msg);
+      });
+    }
+    return res.json().catch(function () {
+      throw new Error('odpověď není JSON (přihlášení Cloudflare Access?)');
+    });
+  }, function () {
+    // Síť, nebo přesměrování na přihlášení Access (CORS) — Safari hlásí jen TypeError
+    throw new Error('server nedostupný (síť / Cloudflare Access)');
   });
+}
+
+// Hláška o chybě sekce i s důvodem (HTTP status / chyba z /api/data/)
+function errNotice(what, e) {
+  return '<div class="notice">chyba načítání ' + what
+    + (e && e.message ? '<br><small>' + esc(e.message) + '</small>' : '') + '</div>';
 }
 
 // Záloha ./data/ (seed v main) jen při lokálním vývoji — v produkci by tiše
@@ -405,8 +423,8 @@ function fetchWeather() {
     }
     html += '</div>' + updatedHtml(w.updated, 90);
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání počasí</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('počasí', e);
   });
 }
 
@@ -440,8 +458,8 @@ function fetchNetatmo() {
     if (data.noise && data.noise.length > 1) html += renderHistoryGraph(data.noise, 'Hluk / 24h', 'dB');
     html += updatedHtml(data.updated, 60);
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání Netatmo</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('Netatmo', e);
   });
 }
 
@@ -507,8 +525,8 @@ function fetchGrowatt() {
     if (data.soc && data.soc.length > 1) html += renderHistoryGraph(data.soc, 'Baterie / 24h', '%');
     html += updatedHtml(data.updated, 90);
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání Growatt</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('Growatt', e);
   });
 }
 
@@ -528,8 +546,8 @@ function fetchTuya() {
     });
     html += updatedHtml(data.updated, 60);
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání senzorů</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('senzorů', e);
   });
 }
 
@@ -560,8 +578,8 @@ function fetchCalendar() {
         + (ev.location ? ' <span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
     });
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání kalendáře</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('kalendáře', e);
   });
 }
 
@@ -596,8 +614,8 @@ function fetchSchoolMenu() {
       + (dd ? ' ' + dd.getDate() + '. ' + (dd.getMonth() + 1) + '.' : (data.week ? ' · ' + esc(data.week) : '')) + '</div>';
     day.meals.forEach(function (m) { html += '<div class="menu-meal">' + esc(m) + '</div>'; });
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání jídelníčku</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('jídelníčku', e);
   });
 }
 
@@ -620,8 +638,8 @@ function fetchZsCalendar() {
         + (ev.location ? ' <span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
     });
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání akcí ZŠ</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('akcí ZŠ', e);
   });
 }
 
@@ -662,8 +680,8 @@ function fetchMsTodo() {
     });
     html += updatedHtml(data.updated, 90);
     el.innerHTML = html;
-  }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání úkolů</div>';
+  }).catch(function (e) {
+    el.innerHTML = errNotice('úkolů', e);
   });
 }
 
