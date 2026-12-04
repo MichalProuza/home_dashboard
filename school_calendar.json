@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-03T04:35:07.246275+00:00",
+  "updated": "2026-12-04T04:00:50.236982+00:00",
   "error": null,
   "events": [
-    {
-      "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
-      "date": "2026-12-03",
-      "time": "08:00",
-      "location": "Kuřim",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-535_337cs.html"
-    },
     {
       "title": "ZŠ, MŠ  - Návštěva Mikuláše",
       "date": "2026-12-04",
       "time": "08:00",
       "location": "Vranov u Brna",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-ms-navsteva-mikulase-496_298cs.html"
+    },
+    {
+      "title": "Divadlo Polárka, Rybova mše vánoční, 2. roč.",
+      "date": "2026-12-08",
+      "time": "07:50",
+      "location": "Divadlo Polárka",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/divadlo-polarka-rybova-mse-vanocni-2-roc-621_413cs.html"
     },
     {
       "title": "ZŠ - program Bouře v kapse - 5. roč.",
