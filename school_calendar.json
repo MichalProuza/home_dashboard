@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-04T05:43:39.229197+00:00",
+  "updated": "2026-12-05T04:00:44.100242+00:00",
   "error": null,
   "events": [
-    {
-      "title": "ZŠ, MŠ  - Návštěva Mikuláše",
-      "date": "2026-12-04",
-      "time": "08:00",
-      "location": "Vranov u Brna",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-ms-navsteva-mikulase-496_298cs.html"
-    },
     {
       "title": "Divadlo Polárka, Rybova mše vánoční, 2. roč.",
       "date": "2026-12-08",
@@ -36,6 +29,13 @@
       "time": "16:00",
       "location": "MŠ - třída Soviček",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-pro-rodice-sovicky-497_299cs.html"
+    },
+    {
+      "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
+      "date": "2026-12-10",
+      "time": "08:00",
+      "location": "Kuřim",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-536_338cs.html"
     }
   ]
 }
