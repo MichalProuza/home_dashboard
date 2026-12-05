@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T15:00:46.188383+00:00",
+  "updated": "2026-12-05T17:00:44.462707+00:00",
   "error": "Načtení dat selhalo: 503 Server Error: Service Temporarily Unavailable for url: https://api.netatmo.com/api/getstationsdata",
   "modules": [],
   "noise": []
