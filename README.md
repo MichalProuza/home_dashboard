@@ -30,7 +30,7 @@ GitHub Actions  ──►  scripts/fetch_*.py  ──►  data/<zdroj>.json
 - **Plánovač.** Plánované běhy (`schedule`) pouští GitHub jen několikrát denně,
   proto workflowy spouští Cloudflare Worker `workers/scheduler/` přes
   `workflow_dispatch`: mezi 5:00 a 7:59 pražského času každých 10 minut
-  (Netatmo, Tuya, Growatt, počasí, To Do), jinak každé 2 hodiny (navíc
+  (Netatmo, Tuya, Growatt, počasí, To Do, meteostanice), jinak každé 2 hodiny (navíc
   kalendář), v 5:00 navíc jídelníček a akce ZŠ. Rozvrh je ve funkci
   `pickWorkflows()`. Crony ve workflowech zůstávají jako záloha.
 - **Hosting.** Web je nasazený na Cloudflare Pages za Cloudflare Access.
@@ -69,6 +69,7 @@ Data dashboardu nepoužívá a má vlastní README.
 | Brána a garáž (Tuya IoT Cloud) | `scripts/fetch_tuya.py` | `tuya.yml` | `tuya.json` |
 | Meteostanice Netatmo | `scripts/fetch_netatmo.py` | `netatmo.yml` | `netatmo.json` |
 | Počasí (Open-Meteo) | `scripts/fetch_weather.py` | `weather.yml` | `weather.json` |
+| Meteostanice Vranov (meteo-pocasi.cz) | `scripts/fetch_meteostanice.py` | `meteostanice.yml` | `meteostanice.json` |
 | Kalendář (iCal) | `scripts/fetch_calendar.py` | `calendar.yml` | `calendar.json` |
 | Microsoft To Do | `scripts/fetch_mstodo.py` | `mstodo.yml` | `mstodo.json` |
 | Jídelníček (skolavranov.cz) | `scripts/fetch_school_menu.py` | `school_menu.yml` | `school_menu.json` |

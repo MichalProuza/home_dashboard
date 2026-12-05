@@ -13,7 +13,7 @@
 
 const REPO = 'MichalProuza/home_dashboard';
 const REF = 'main';
-const LIVE = ['netatmo.yml', 'tuya.yml', 'growatt.yml', 'weather.yml', 'mstodo.yml'];
+const LIVE = ['netatmo.yml', 'tuya.yml', 'growatt.yml', 'weather.yml', 'mstodo.yml', 'meteostanice.yml'];
 const EVERY_2H = [...LIVE, 'calendar.yml'];
 const DAILY_5AM = ['school_menu.yml', 'school_calendar.yml'];
 

@@ -19,6 +19,7 @@ home_dashboard/
 │   ├── fetch_tuya.py               # Tuya sensor status (gate, garage) from Tuya IoT Cloud
 │   ├── fetch_netatmo.py            # Netatmo station data + noise history (rotating token)
 │   ├── fetch_weather.py            # Open-Meteo forecast (server-side fallback for the browser)
+│   ├── fetch_meteostanice.py       # Public weather station Vranov (meteo-pocasi.cz, station 1916) — HTML scrape, no secrets
 │   ├── fetch_school_menu.py        # School lunch menu scraper
 │   ├── fetch_school_calendar.py    # School (ZŠ) event plan scraper
 │   ├── fetch_calendar.py           # Google Calendar events via iCal
@@ -33,6 +34,7 @@ home_dashboard/
 │   ├── tuya.json
 │   ├── netatmo.json
 │   ├── weather.json
+│   ├── meteostanice.json
 │   ├── school_menu.json
 │   ├── school_calendar.json
 │   ├── calendar.json
@@ -51,6 +53,7 @@ home_dashboard/
     ├── tuya.yml                    # fetch_tuya.py (every 30 min + manual)
     ├── netatmo.yml                 # fetch_netatmo.py (every 15 min + manual)
     ├── weather.yml                 # fetch_weather.py (every 30 min + manual)
+    ├── meteostanice.yml            # fetch_meteostanice.py (every 30 min + manual)
     ├── school_menu.yml             # fetch_school_menu.py (daily 05:00 UTC)
     ├── school_calendar.yml         # fetch_school_calendar.py (daily 05:00 UTC)
     ├── calendar.yml                # fetch_calendar.py (every hour + manual)
@@ -100,6 +103,7 @@ function called inside `initAll()`:
 |---------|-------------|-------------|
 | Clock / date | `updateClock()` | `Date` API, runs every second |
 | Weather (Počasí) | `fetchWeather()` | Open-Meteo API directly, fallback `weather.json` (data branch) — Open-Meteo blocks some ISP IP ranges |
+| Weather station Vranov (Meteostanice) | `fetchMeteostanice()` | `meteostanice.json` (data branch) — own section in `index.html`; in the kiosks two `.w-cond` lines inside the weather cell (`#meteo-line`, cached in `_meteoHtml` so `fetchWeather()` re-renders keep them) |
 | Netatmo weather station | `fetchNetatmo()` | `netatmo.json` (data branch) |
 | Tuya sensors (gate, garage) | `fetchTuya()` | `tuya.json` (data branch) |
 | Solar system (Growatt) | `fetchGrowatt()` | `growatt.json` (data branch) |
@@ -112,13 +116,13 @@ function called inside `initAll()`:
 The "↺ obnovit" button (header of `index.html`, top bar of both kiosks) calls
 `refreshNow()`: on Cloudflare it POSTs to the Pages Function
 `functions/api/refresh.js`, which triggers the netatmo/tuya/growatt/weather/
-mstodo workflows via `workflow_dispatch` (secret `GH_ACTIONS_TOKEN`, Actions
+mstodo/meteostanice workflows via `workflow_dispatch` (secret `GH_ACTIONS_TOKEN`, Actions
 read+write; skipped if a manual run started < 3 min ago), then re-runs
 `initAll()` after 1 and 2 minutes. On `*.github.io` it only re-runs `initAll()`.
 Scheduled runs are heavily throttled by GitHub (~5/day per workflow in practice),
 so the workflows are actually driven by the Cloudflare Worker
 `workers/scheduler/` (Cron Trigger every 10 min, `workflow_dispatch`): 05:00–07:59
-Europe/Prague every 10 min for netatmo/tuya/growatt/weather/mstodo, otherwise
+Europe/Prague every 10 min for netatmo/tuya/growatt/weather/mstodo/meteostanice, otherwise
 every 2 h (+ calendar), plus school_menu/school_calendar at 05:00 — schedule in
 `pickWorkflows()`. The `schedule:` crons in the workflows remain only as a
 fallback. The button is for current data on demand. See `CLOUDFLARE.md`.
@@ -138,7 +142,7 @@ section. Data age is shown via `updatedLabel(iso, maxMin)` in `index.html`
 (`updatedHtml(iso, maxMin)` in the kiosks): "data z HH:MM", plus the date when
 it is not today, and a red ⚠ with the age once older than `maxMin` minutes
 (limits per section = workflow schedule + slack: Netatmo/Tuya 60, Growatt/
-weather/To Do 90, calendar 180).
+weather/To Do 90, meteostanice 150, calendar 180).
 
 ---
 
@@ -154,6 +158,7 @@ const SCHOOL_MENU_URL      = 'school_menu.json';
 const ZS_CALENDAR_JSON_URL = 'school_calendar.json';
 const NETATMO_JSON_URL     = 'netatmo.json';
 const WEATHER_JSON_URL     = 'weather.json';
+const METEOSTANICE_JSON_URL = 'meteostanice.json';
 
 // Microsoft To Do (OAuth2 Authorization Code + PKCE — no client_secret needed)
 // Register app at https://portal.azure.com → App registrations
@@ -256,6 +261,7 @@ schedule must be kept identical to `pickWorkflows()` (check with
 | `tuya.yml` | `*/30 * * * *` (every 30 min) + manual | `ubuntu-latest` | `TUYA_*` |
 | `netatmo.yml` | `*/15 * * * *` (every 15 min) + manual | `ubuntu-latest` | `NETATMO_*` |
 | `weather.yml` | `*/30 * * * *` (every 30 min) + manual | `ubuntu-latest` | — |
+| `meteostanice.yml` | `*/30 * * * *` (every 30 min) + manual | `ubuntu-latest` | — |
 | `calendar.yml` | `0 * * * *` (every hour) + manual | `ubuntu-latest` | `CALENDAR_ICS_URL` |
 | `mstodo.yml` | `*/30 * * * *` (every 30 min) + manual | `ubuntu-latest` | `MSTODO_*` |
 
@@ -486,6 +492,32 @@ steps feed the 10:00/14:00 forecast row; `hourly.precipitation` feeds the
 "expected rain next 8h/24h" line — the frontend sums it from the current
 hour). The browser queries Open-Meteo directly first and uses this file only
 as a fallback.
+
+### `data/meteostanice.json`
+```json
+{
+  "updated": "2026-12-05T19:05:00+00:00",
+  "error": null,
+  "station": "Vranov",
+  "url": "https://www.meteo-pocasi.cz/maps/cz/jihomoravsky/1916-meteostanice-vranov/",
+  "online": true,
+  "altitude_m": 483,
+  "current": {"temperature": -4.8, "temperature_apparent": -7.9, "dew_point": -4.9,
+               "humidity": 100.0, "precipitation": 0.3, "exposure": 0.0, "pressure": 1039.2,
+               "wind_direction": "JV", "wind_speed": 0.6, "wind_gust": 0.6},
+  "today": {"temperature": {"min": -7.0, "max": -3.5}, "wind_gust": {"min": null, "max": 3.5}}
+}
+```
+Public station "Vranov" of the meteo-pocasi.cz network (no API — `fetch_meteostanice.py`
+scrapes the station page: the "Aktuální hodnoty počasí" boxes, keyed by the
+`type` attribute of `.sgraph`, and the "Min/max pro den" table). Units: °C, %,
+mm (`precipitation` = today's total), W/m² (`exposure`), hPa, m/s;
+`wind_direction` is a Czech compass point (S, SV, V, JV, J, JZ, Z, SZ).
+`today` holds the day's min/max per quantity (`min` is `null` where the site
+shows only a maximum). On scrape failure the script keeps the previous values
+**and their original `updated`** (the workflow restores the file from the
+`data` branch first) and sets `error`. If the site changes its markup, repair
+it like the school scrapers (`dashboard-scraper-repair` skill).
 
 ### `data/netatmo.json`
 ```json

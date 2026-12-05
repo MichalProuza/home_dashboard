@@ -46,7 +46,7 @@ LAST_REFRESH = STATE_DIR / "last_refresh"
 NAME_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 MIN_REFRESH_INTERVAL_S = 3 * 60
 # Stejné zdroje jako WORKFLOWS ve functions/api/refresh.js
-LIVE = ["netatmo", "tuya", "growatt", "weather", "mstodo"]
+LIVE = ["netatmo", "tuya", "growatt", "weather", "mstodo", "meteostanice"]
 
 log = logging.getLogger("server")
 _refresh_lock = threading.Lock()

@@ -125,6 +125,8 @@
     .updated { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--ink-faint); margin-top: auto; padding-top: 0.6vmin; }
     .updated.stale { color: #b3261e; font-weight: 700; }
     body.night .updated.stale { color: #e5675c; }
+    .meteo-stale { color: #b3261e; font-weight: 700; }
+    body.night .meteo-stale { color: #e5675c; }
 
     /* Počasí — trojice dominantních teplot: teď / 10:00 / 14:00 */
     .w-trio { display: table; width: 100%; table-layout: fixed; margin-bottom: 0.9vmin; }
@@ -394,6 +396,8 @@ function fetchWeather() {
     if (rf) {
       html += '<div class="w-cond">☔ srážky · 8h ' + rf.h8.toFixed(1) + ' mm · 24h ' + rf.h24.toFixed(1) + ' mm</div>';
     }
+    // Naměřené hodnoty z meteostanice Vranov — plní fetchMeteostanice()
+    html += '<div id="meteo-line">' + _meteoHtml + '</div>';
     html += '<div class="forecast">';
     var times = d.time || [];
     for (var i = 0; i < Math.min(5, times.length); i++) {
@@ -406,7 +410,44 @@ function fetchWeather() {
     html += '</div>' + updatedHtml(w.updated, 90);
     el.innerHTML = html;
   }).catch(function () {
-    el.innerHTML = '<div class="notice">chyba načítání počasí</div>';
+    // Meteostanice je nezávislý zdroj — ukázat ji i při výpadku předpovědi
+    el.innerHTML = '<div class="notice">chyba načítání počasí</div><div id="meteo-line">' + _meteoHtml + '</div>';
+  });
+}
+
+// ── Meteostanice Vranov (meteostanice.json, síť meteo-pocasi.cz) ──
+// Dva řádky naměřených hodnot uvnitř buňky Počasí. HTML se drží v _meteoHtml,
+// aby ho fetchWeather() při překreslení buňky nezahodil.
+var _meteoHtml = '';
+
+function fetchMeteostanice() {
+  function has(v) { return v !== undefined && v !== null && !isNaN(Number(v)); }
+  function f1(v) { return Number(v).toFixed(1); }
+  function show(html) {
+    _meteoHtml = html;
+    var el = document.getElementById('meteo-line');
+    if (el) el.innerHTML = html;
+  }
+  return fetchDataJson('meteostanice.json').then(function (data) {
+    var c = data.current || {};
+    if (!has(c.temperature)) throw new Error(data.error || 'bez dat');
+    var a = ['📡 stanice ' + f1(c.temperature) + '°'];
+    if (has(c.temperature_apparent)) a.push('pocit ' + f1(c.temperature_apparent) + '°');
+    if (has(c.pressure)) a.push(Math.round(Number(c.pressure)) + ' hPa');
+    var b = [];
+    if (has(c.wind_speed)) b.push('💨 ' + f1(c.wind_speed) + ' m/s' + (c.wind_direction ? ' ' + esc(c.wind_direction) : ''));
+    if (has(c.wind_gust)) b.push('nárazy ' + f1(c.wind_gust));
+    if (has(c.precipitation)) b.push('☔ dnes ' + f1(c.precipitation) + ' mm');
+    // Stáří dat stanice: plán workflow 2 h + rezerva
+    var d = safeDate(data.updated);
+    var age = d ? Math.round((Date.now() - d.getTime()) / 60000) : null;
+    if (age === null || age > 150 || data.error || data.online === false) {
+      b.push('<span class="meteo-stale">⚠ ' + (data.online === false ? 'offline' : (age === null ? 'bez času' : fmtAge(age))) + '</span>');
+    }
+    show('<div class="w-cond">' + a.join(' · ') + '</div>'
+      + (b.length ? '<div class="w-cond">' + b.join(' · ') + '</div>' : ''));
+  }).catch(function () {
+    show('<div class="w-cond">📡 meteostanice nedostupná</div>');
   });
 }
 
@@ -701,7 +742,7 @@ function refreshNow() {
 
 // ── Spuštění ─────────────────────────────────────────────
 function initAll() {
-  var jobs = [fetchWeather, fetchNetatmo, fetchGrowatt, fetchTuya, fetchCalendar, fetchSchoolMenu, fetchZsCalendar, fetchMsTodo];
+  var jobs = [fetchWeather, fetchMeteostanice, fetchNetatmo, fetchGrowatt, fetchTuya, fetchCalendar, fetchSchoolMenu, fetchZsCalendar, fetchMsTodo];
   return Promise.all(jobs.map(function (fn) {
     return fn().catch(function () {});
   }));

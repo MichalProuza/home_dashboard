@@ -38,12 +38,13 @@ REQUIRED = {
     "school_calendar.json": ["events"],
     "calendar.json":        ["recurring", "single"],
     "mstodo.json":          ["list", "tasks"],
+    "meteostanice.json":    ["station", "current", "today"],
 }
 
 # Jak často má který zdroj přitékat (hodiny) — kontroluje se jen v --live.
 MAX_AGE_H = {
     "growatt.json": 3, "tuya.json": 3, "netatmo.json": 3, "weather.json": 3,
-    "calendar.json": 6, "mstodo.json": 3,
+    "calendar.json": 6, "mstodo.json": 3, "meteostanice.json": 3,
     "school_menu.json": 72, "school_calendar.json": 48,
 }
 
