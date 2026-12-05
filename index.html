@@ -318,6 +318,11 @@
   </section>
 
   <section>
+    <div class="section-label">Meteostanice Vranov · meteo-pocasi.cz</div>
+    <div id="meteostanice-content"><div class="netatmo-notice">načítám…</div></div>
+  </section>
+
+  <section>
     <div class="section-label">Netatmo stanice</div>
     <div id="netatmo-content"><div class="netatmo-notice">načítám…</div></div>
   </section>
@@ -390,6 +395,7 @@ const SCHOOL_MENU_URL      = 'school_menu.json';
 const ZS_CALENDAR_JSON_URL = 'school_calendar.json';
 const NETATMO_JSON_URL     = 'netatmo.json';
 const WEATHER_JSON_URL     = 'weather.json';
+const METEOSTANICE_JSON_URL = 'meteostanice.json';
 
 // --- Microsoft To Do ---
 // 1. Jdi na https://portal.azure.com → "Registrace aplikací" → "Nová registrace"
@@ -630,6 +636,60 @@ async function fetchNetatmo() {
     el.innerHTML = html;
   } catch(e) {
     el.innerHTML='<div class="netatmo-notice">data/netatmo.json nenalezen – nastav NETATMO_* secrets a spusť workflow.</div>';
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  METEOSTANICE VRANOV  (čte meteostanice.json z větve data;
+//  veřejná stanice sítě meteo-pocasi.cz, scrapuje fetch_meteostanice.py)
+// ════════════════════════════════════════════════════════
+async function fetchMeteostanice() {
+  const el = document.getElementById('meteostanice-content');
+  try {
+    const data = await fetchDataJson(METEOSTANICE_JSON_URL);
+    const c = data.current || {}, t = data.today || {};
+    if (c.temperature === undefined || c.temperature === null) {
+      el.innerHTML = `<div class="netatmo-notice">${esc(data.error || 'Meteostanice neposlala žádná data.')}</div>`;
+      return;
+    }
+    const has = v => v !== undefined && v !== null && !isNaN(Number(v));
+    const f1 = v => Number(v).toFixed(1);
+    const row = (k, v) => `<div class="netatmo-row"><span class="netatmo-key">${k}</span><span class="netatmo-val">${esc(v)}</span></div>`;
+
+    let left = '', right = '';
+    if (has(c.temperature_apparent)) left += row('Pocitově', `${f1(c.temperature_apparent)} °C`);
+    const tt = t.temperature || {};
+    if (has(tt.min) && has(tt.max)) left += row('Dnes min / max', `${f1(tt.min)} / ${f1(tt.max)} °C`);
+    if (has(c.dew_point)) left += row('Rosný bod', `${f1(c.dew_point)} °C`);
+    if (has(c.humidity))  left += row('Vlhkost', `${Math.round(c.humidity)} %`);
+
+    if (has(c.wind_speed)) right += row('Vítr', `${f1(c.wind_speed)} m/s${c.wind_direction ? ' ' + c.wind_direction : ''}`);
+    if (has(c.wind_gust)) {
+      const gmax = (t.wind_gust || {}).max;
+      right += row('Nárazy', `${f1(c.wind_gust)} m/s` + (has(gmax) ? ` (max ${f1(gmax)})` : ''));
+    }
+    if (has(c.precipitation)) right += row('Srážky dnes', `${f1(c.precipitation)} mm`);
+    if (has(c.pressure))      right += row('Tlak', `${Math.round(c.pressure)} hPa`);
+    if (has(c.exposure))      right += row('Osvit', `${Math.round(c.exposure)} W/m²`);
+
+    let html = `<div class="netatmo-grid">
+      <div class="netatmo-module">
+        <div class="netatmo-module-name">Teplota${has(data.altitude_m) ? ` · ${esc(data.altitude_m)} m n. m.` : ''}</div>
+        <div class="netatmo-big">${f1(c.temperature)}°C</div>
+        <div class="netatmo-rows">${left}</div>
+      </div>
+      <div class="netatmo-module">
+        <div class="netatmo-module-name">Vítr a srážky</div>
+        <div class="netatmo-rows">${right}</div>
+      </div>
+    </div>`;
+    let note = updatedLabel(data.updated, 150);
+    if (data.online === false) note += ' · <span class="stale">stanice je offline</span>';
+    if (data.error) note += ` · <span class="stale">⚠ ${esc(data.error)}</span>`;
+    html += `<div class="netatmo-updated">${note}</div>`;
+    el.innerHTML = html;
+  } catch(e) {
+    el.innerHTML = '<div class="netatmo-notice">data/meteostanice.json nenalezen – spusť workflow meteostanice.</div>';
   }
 }
 
@@ -1110,7 +1170,7 @@ async function initAll() {
   lastUpdateEl.textContent='aktualizuji…';
   try {
     await handleMsTodoCallback();
-    await Promise.allSettled([fetchWeather(), fetchNetatmo(), fetchTuya(), fetchGrowatt(), fetchCalendar(), fetchMsTodo(), fetchSchoolMenu(), fetchZsCalendar()]);
+    await Promise.allSettled([fetchWeather(), fetchMeteostanice(), fetchNetatmo(), fetchTuya(), fetchGrowatt(), fetchCalendar(), fetchMsTodo(), fetchSchoolMenu(), fetchZsCalendar()]);
     renderTasks();
   } finally {
     _refreshing = false;

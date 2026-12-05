@@ -1,0 +1,41 @@
+name: Fetch Meteostanice Vranov
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # každých 30 minut (záloha; reálně spouští Worker)
+  workflow_dispatch:           # možnost spustit ručně
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        # PyPI občas vrátí přechodné "versions: none" → opakovat s odstupem
+        run: |
+          for i in 1 2 3 4; do
+            pip install requests && break
+            echo "pip install selhal (pokus $i), čekám…"; sleep $((i*15))
+          done
+          python -c "import requests"
+
+      - name: Load previous data (záloha při chybě scrapu)
+        run: |
+          git fetch origin data 2>/dev/null || true
+          git show origin/data:meteostanice.json > data/meteostanice.json 2>/dev/null || true
+
+      - name: Fetch meteostanice
+        run: python scripts/fetch_meteostanice.py
+
+      - name: Publish data
+        run: 'bash scripts/publish_data.sh "chore: update meteostanice data" meteostanice.json'

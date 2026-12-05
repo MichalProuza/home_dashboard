@@ -22,7 +22,7 @@
 const REPO = 'MichalProuza/home_dashboard';
 const REF = 'main';
 // Zdroje, které se mění v průběhu dne (školní data a kalendář stačí z plánu)
-const WORKFLOWS = ['netatmo.yml', 'tuya.yml', 'growatt.yml', 'weather.yml', 'mstodo.yml'];
+const WORKFLOWS = ['netatmo.yml', 'tuya.yml', 'growatt.yml', 'weather.yml', 'mstodo.yml', 'meteostanice.yml'];
 // Ochrana před opakovaným mačkáním: ruční běh v posledních 3 min → nic nespouštět
 const MIN_INTERVAL_MS = 3 * 60 * 1000;
 

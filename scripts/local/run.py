@@ -81,13 +81,14 @@ SOURCES = {s.name: s for s in [
     Source("growatt",         "fetch_growatt.py",         ["growatt.json"],         2.2),
     Source("weather",         "fetch_weather.py",         ["weather.json"],         2.2),
     Source("mstodo",          "fetch_mstodo.py",          ["mstodo.json"],          2.2),
+    Source("meteostanice",    "fetch_meteostanice.py",    ["meteostanice.json"],    2.2),
     Source("calendar",        "fetch_calendar.py",        ["calendar.json"],        2.2),
     Source("school_menu",     "fetch_school_menu.py",     ["school_menu.json"],     24.5),
     Source("school_calendar", "fetch_school_calendar.py", ["school_calendar.json"], 24.5),
 ]}
 
 # ── Rozvrh (kopie pickWorkflows() z workers/scheduler/index.js) ──────────────
-LIVE = ["netatmo", "tuya", "growatt", "weather", "mstodo"]
+LIVE = ["netatmo", "tuya", "growatt", "weather", "mstodo", "meteostanice"]
 EVERY_2H = LIVE + ["calendar"]
 DAILY_5AM = ["school_menu", "school_calendar"]
 
