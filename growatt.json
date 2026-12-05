@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:50:44.377847+00:00",
+  "updated": "2026-12-05T07:00:43.979759+00:00",
   "error": null,
   "plants": [
     {
@@ -16,14 +16,14 @@
           "status": 6,
           "solar_w": 0.0,
           "battery_pct": 23.0,
-          "battery_w": 0.0,
-          "grid_w": 240.0,
+          "battery_w": 0.4,
+          "grid_w": 2200.0,
           "grid_direction": "import",
-          "load_w": 240.0,
+          "load_w": 2200.0,
           "today_kwh": 0.0,
           "total_kwh": 18681.8,
           "today_export_kwh": 0.0,
-          "today_import_kwh": 1.7
+          "today_import_kwh": 1.8
         },
         {
           "sn": "meter",
@@ -35,10 +35,6 @@
     }
   ],
   "soc": [
-    {
-      "t": 1796367048,
-      "v": 25.0
-    },
     {
       "t": 1796367645,
       "v": 25.0
@@ -173,6 +169,10 @@
     },
     {
       "t": 1796453444,
+      "v": 23.0
+    },
+    {
+      "t": 1796454043,
       "v": 23.0
     }
   ]
