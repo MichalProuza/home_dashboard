@@ -1,13 +1,7 @@
 {
-  "updated": "2026-12-08T17:00:46.815319+00:00",
+  "updated": "2026-12-08T19:00:47.421853+00:00",
   "error": null,
   "recurring": [
-    {
-      "summary": "Fotbal",
-      "date": "2026-12-08T16:15:00+00:00",
-      "all_day": false,
-      "location": ""
-    },
     {
       "summary": "Fotbal",
       "date": "2026-12-15T16:15:00+00:00",
@@ -17,6 +11,12 @@
     {
       "summary": "Fotbal",
       "date": "2026-12-22T16:15:00+00:00",
+      "all_day": false,
+      "location": ""
+    },
+    {
+      "summary": "Poslat mail ohledně docházky do SP",
+      "date": "2026-12-28T12:00:00+00:00",
       "all_day": false,
       "location": ""
     }
