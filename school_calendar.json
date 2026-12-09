@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09T04:00:47.955511+00:00",
+  "updated": "2026-12-09T18:41:10.415863+00:00",
   "error": null,
   "events": [
     {
-      "title": "ZŠ - program Bouře v kapse - 5. roč.",
+      "title": "MŠ - Besídka pro rodiče SOVIĆKY",
       "date": "2026-12-09",
-      "time": "08:00",
-      "location": "Základní škola, Vranov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-program-boure-v-kapse-5-roc-616_409cs.html"
+      "time": "16:00",
+      "location": "MŠ - třída Soviček",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-pro-rodice-sovicky-497_299cs.html"
     },
     {
       "title": "ZŠ - Jezírko - Sojčí lumpárny - 3.ročník",
@@ -17,11 +17,11 @@
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-jezirko-sojci-lumparny-3rocnik-475_287cs.html"
     },
     {
-      "title": "MŠ - Besídka pro rodiče SOVIĆKY",
+      "title": "ZŠ - program Bouře v kapse - 5. roč.",
       "date": "2026-12-09",
-      "time": "16:00",
-      "location": "MŠ - třída Soviček",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-pro-rodice-sovicky-497_299cs.html"
+      "time": "08:00",
+      "location": "Základní škola, Vranov",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-program-boure-v-kapse-5-roc-616_409cs.html"
     },
     {
       "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
