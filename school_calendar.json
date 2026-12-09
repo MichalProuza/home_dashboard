@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-08T16:13:16.371423+00:00",
+  "updated": "2026-12-09T04:00:47.955511+00:00",
   "error": null,
   "events": [
-    {
-      "title": "Divadlo Polárka, Rybova mše vánoční, 2. roč.",
-      "date": "2026-12-08",
-      "time": "07:50",
-      "location": "Divadlo Polárka",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/divadlo-polarka-rybova-mse-vanocni-2-roc-621_413cs.html"
-    },
     {
       "title": "ZŠ - program Bouře v kapse - 5. roč.",
       "date": "2026-12-09",
@@ -36,6 +29,13 @@
       "time": "08:00",
       "location": "Kuřim",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-536_338cs.html"
+    },
+    {
+      "title": "MŠ - Besídka u MOTÝLKŮ",
+      "date": "2026-12-10",
+      "time": "16:01",
+      "location": "Třída Motýlků, Vranov",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-u-motylku-498_300cs.html"
     }
   ]
 }
