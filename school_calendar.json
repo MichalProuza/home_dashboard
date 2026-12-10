@@ -1,28 +1,7 @@
 {
-  "updated": "2026-12-09T18:41:10.415863+00:00",
+  "updated": "2026-12-10T04:00:42.957839+00:00",
   "error": null,
   "events": [
-    {
-      "title": "MŠ - Besídka pro rodiče SOVIĆKY",
-      "date": "2026-12-09",
-      "time": "16:00",
-      "location": "MŠ - třída Soviček",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-pro-rodice-sovicky-497_299cs.html"
-    },
-    {
-      "title": "ZŠ - Jezírko - Sojčí lumpárny - 3.ročník",
-      "date": "2026-12-09",
-      "time": "08:30",
-      "location": "Jezírko",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-jezirko-sojci-lumparny-3rocnik-475_287cs.html"
-    },
-    {
-      "title": "ZŠ - program Bouře v kapse - 5. roč.",
-      "date": "2026-12-09",
-      "time": "08:00",
-      "location": "Základní škola, Vranov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-program-boure-v-kapse-5-roc-616_409cs.html"
-    },
     {
       "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
       "date": "2026-12-10",
@@ -36,6 +15,27 @@
       "time": "16:01",
       "location": "Třída Motýlků, Vranov",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-u-motylku-498_300cs.html"
+    },
+    {
+      "title": "ZŠ - Špilberk - 1. ročník",
+      "date": "2026-12-11",
+      "time": "09:00",
+      "location": "Brno",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-spilberk-1-rocnik-567_369cs.html"
+    },
+    {
+      "title": "ZŠ - zpívání u vánočního stromu v Útěchově",
+      "date": "2026-12-13",
+      "time": "16:30",
+      "location": "Brno - Útěchov",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-zpivani-u-vanocniho-stromu-v-utechove-614_407cs.html"
+    },
+    {
+      "title": "MŠ - Vánoční příběh",
+      "date": "2026-12-15",
+      "time": "09:00",
+      "location": "Mateřská škola, Vranov",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-vanocni-pribeh-625_414cs.html"
     }
   ]
 }
