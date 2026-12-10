@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T05:00:53.541661+00:00",
+  "updated": "2026-12-10T05:10:47.795403+00:00",
   "error": null,
   "plants": [
     {
@@ -17,9 +17,9 @@
           "solar_w": 0.0,
           "battery_pct": 25.0,
           "battery_w": 0.0,
-          "grid_w": 160.0,
+          "grid_w": 260.0,
           "grid_direction": "import",
-          "load_w": 160.0,
+          "load_w": 260.0,
           "today_kwh": 0.0,
           "total_kwh": 18682.5,
           "today_export_kwh": 0.0,
@@ -153,6 +153,10 @@
     },
     {
       "t": 1796878853,
+      "v": 25.0
+    },
+    {
+      "t": 1796879447,
       "v": 25.0
     }
   ]
