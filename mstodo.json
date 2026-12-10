@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T17:00:51.744350+00:00",
+  "updated": "2026-12-10T19:00:49.909975+00:00",
   "error": null,
   "list": "Vranov",
   "tasks": [
@@ -230,11 +230,6 @@
     },
     {
       "title": "Fotoknihy",
-      "due": null,
-      "important": false
-    },
-    {
-      "title": "Anybody",
       "due": null,
       "important": false
     }
