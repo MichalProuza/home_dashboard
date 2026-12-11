@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T11:00:49.329855+00:00",
+  "updated": "2026-12-11T13:00:54.903107+00:00",
   "error": null,
   "list": "Vranov",
   "tasks": [
@@ -225,11 +225,6 @@
     },
     {
       "title": "R5 deal",
-      "due": null,
-      "important": false
-    },
-    {
-      "title": "Fotoknihy",
       "due": null,
       "important": false
     }
