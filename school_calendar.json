@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-10T20:34:33.765467+00:00",
+  "updated": "2026-12-11T04:00:55.969003+00:00",
   "error": null,
   "events": [
-    {
-      "title": "MŠ - Besídka u MOTÝLKŮ",
-      "date": "2026-12-10",
-      "time": "16:01",
-      "location": "Třída Motýlků, Vranov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-besidka-u-motylku-498_300cs.html"
-    },
-    {
-      "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
-      "date": "2026-12-10",
-      "time": "08:00",
-      "location": "Kuřim",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-536_338cs.html"
-    },
     {
       "title": "ZŠ - Špilberk - 1. ročník",
       "date": "2026-12-11",
@@ -36,6 +22,20 @@
       "time": "09:00",
       "location": "Mateřská škola, Vranov",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-vanocni-pribeh-625_414cs.html"
+    },
+    {
+      "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
+      "date": "2026-12-17",
+      "time": "08:00",
+      "location": "Kuřim",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-537_339cs.html"
+    },
+    {
+      "title": "ZŠ - vánoční besídka v České",
+      "date": "2026-12-21",
+      "time": "18:00",
+      "location": "Sokolovna Česká",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-vanocni-besidka-v-ceske-394_244cs.html"
     }
   ]
 }
