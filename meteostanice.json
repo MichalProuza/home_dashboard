@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-12T06:50:44.677395+00:00",
+  "updated": "2026-12-12T07:00:57.735183+00:00",
   "error": null,
   "station": "Vranov",
   "url": "https://www.meteo-pocasi.cz/maps/cz/jihomoravsky/1916-meteostanice-vranov/",
   "online": true,
   "altitude_m": 483,
   "current": {
-    "temperature": -2.3,
-    "temperature_apparent": -6.5,
+    "temperature": -2.2,
+    "temperature_apparent": -6.4,
     "dew_point": -3.2,
-    "humidity": 92.4,
+    "humidity": 91.5,
     "precipitation": 0.0,
     "exposure": 0.0,
-    "pressure": 1014.6,
-    "wind_direction": "S",
+    "pressure": 1014.8,
+    "wind_direction": "Z",
     "wind_speed": 2.4,
-    "wind_gust": 3.8
+    "wind_gust": 3.6
   },
   "today": {
     "temperature": {
@@ -23,7 +23,7 @@
       "max": -1.6
     },
     "temperature_apparent": {
-      "min": -7.3,
+      "min": -7.5,
       "max": -4.7
     },
     "dew_point": {
@@ -31,7 +31,7 @@
       "max": -1.6
     },
     "humidity": {
-      "min": 91.7,
+      "min": 91.5,
       "max": 100.0
     },
     "exposure": {
@@ -40,7 +40,7 @@
     },
     "pressure": {
       "min": 1008.7,
-      "max": 1014.6
+      "max": 1014.8
     },
     "wind_speed": {
       "min": null,
