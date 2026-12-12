@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T09:00:44.329550+00:00",
+  "updated": "2026-12-12T10:21:46.008959+00:00",
   "error": null,
   "plants": [
     {
@@ -13,17 +13,17 @@
           "sn": "TPJ5CMF0AZ",
           "name": "TPJ5CMF0AZ",
           "type": "mix",
-          "status": 6,
-          "solar_w": 0.0,
+          "status": 5,
+          "solar_w": 65.4,
           "battery_pct": 25.0,
           "battery_w": 0.0,
-          "grid_w": 2150.0,
+          "grid_w": 1220.0,
           "grid_direction": "import",
-          "load_w": 2150.0,
-          "today_kwh": 0.0,
-          "total_kwh": 18689.0,
+          "load_w": 1280.0,
+          "today_kwh": 0.10000000149011612,
+          "total_kwh": 18689.1,
           "today_export_kwh": 0.0,
-          "today_import_kwh": 3.5
+          "today_import_kwh": 5.3
         },
         {
           "sn": "meter",
@@ -35,14 +35,6 @@
     }
   ],
   "soc": [
-    {
-      "t": 1796979646,
-      "v": 27.0
-    },
-    {
-      "t": 1796982952,
-      "v": 29.0
-    },
     {
       "t": 1796986855,
       "v": 38.0
@@ -165,6 +157,10 @@
     },
     {
       "t": 1797066044,
+      "v": 25.0
+    },
+    {
+      "t": 1797070906,
       "v": 25.0
     }
   ]
