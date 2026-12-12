@@ -1,21 +1,17 @@
 {
-  "updated": "2026-12-12T21:00:46.480597+00:00",
+  "updated": "2026-12-12T23:00:45.401309+00:00",
   "error": null,
   "modules": [
     {
       "name": "Indoor",
       "data": {
-        "time_utc": 1797108923,
-        "Temperature": 21.9,
-        "CO2": 1240,
-        "Humidity": 39,
-        "Noise": 45,
+        "time_utc": 1797116196,
+        "Temperature": 21.7,
+        "CO2": 1177,
+        "Humidity": 38,
+        "Noise": 42,
         "Pressure": 1017.8,
         "AbsolutePressure": 964.1,
-        "min_temp": 20.8,
-        "max_temp": 23.6,
-        "date_max_temp": 1797086254,
-        "date_min_temp": 1797050863,
         "temp_trend": "stable",
         "pressure_trend": "stable"
       }
@@ -23,44 +19,23 @@
     {
       "name": "NAModule3",
       "data": {
-        "time_utc": 1797108914,
+        "time_utc": 1797116194,
         "Rain": 0,
         "sum_rain_1": 0,
-        "sum_rain_8": 0,
-        "sum_rain_24": 0.1
+        "sum_rain_8": 0
       }
     },
     {
       "name": "Outdoor Module",
       "data": {
-        "time_utc": 1797108894,
-        "Temperature": 0.9,
-        "Humidity": 86,
-        "min_temp": -0.8,
-        "max_temp": 0.9,
-        "date_max_temp": 1797108587,
-        "date_min_temp": 1797092541,
-        "temp_trend": "up"
+        "time_utc": 1797116175,
+        "Temperature": 1.4,
+        "Humidity": 88,
+        "temp_trend": "stable"
       }
     }
   ],
   "noise": [
-    {
-      "t": 1797023745,
-      "v": 35
-    },
-    {
-      "t": 1797025545,
-      "v": 37
-    },
-    {
-      "t": 1797027345,
-      "v": 36
-    },
-    {
-      "t": 1797029145,
-      "v": 36
-    },
     {
       "t": 1797030945,
       "v": 37
@@ -235,7 +210,23 @@
     },
     {
       "t": 1797108345,
-      "v": 41
+      "v": 42
+    },
+    {
+      "t": 1797110145,
+      "v": 43
+    },
+    {
+      "t": 1797111945,
+      "v": 46
+    },
+    {
+      "t": 1797113745,
+      "v": 46
+    },
+    {
+      "t": 1797115545,
+      "v": 45
     }
   ]
 }
