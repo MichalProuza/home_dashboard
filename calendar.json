@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T17:00:44.067141+00:00",
+  "updated": "2026-12-12T19:00:48.930663+00:00",
   "error": null,
   "recurring": [
     {
@@ -21,12 +21,5 @@
       "location": ""
     }
   ],
-  "single": [
-    {
-      "summary": "Noční trail",
-      "date": "2026-12-12T15:00:00+00:00",
-      "all_day": false,
-      "location": ""
-    }
-  ]
+  "single": []
 }
