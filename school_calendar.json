@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-11T21:42:19.464133+00:00",
+  "updated": "2026-12-12T04:00:53.965647+00:00",
   "error": null,
   "events": [
-    {
-      "title": "ZŠ - Špilberk - 1. ročník",
-      "date": "2026-12-11",
-      "time": "09:00",
-      "location": "Brno",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-spilberk-1-rocnik-567_369cs.html"
-    },
     {
       "title": "ZŠ - zpívání u vánočního stromu v Útěchově",
       "date": "2026-12-13",
@@ -36,6 +29,13 @@
       "time": "18:00",
       "location": "Sokolovna Česká",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-vanocni-besidka-v-ceske-394_244cs.html"
+    },
+    {
+      "title": "ZŠ, MŠ  - Vánoční prázdniny",
+      "date": "2026-12-23",
+      "time": "00:03",
+      "location": "Mateřská škola, Vranov",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-ms-vanocni-prazdniny-499_301cs.html"
     }
   ]
 }
