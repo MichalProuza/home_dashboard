@@ -332,7 +332,11 @@ is a "bento" grid of solid pastel tiles (per-tile variables `--tile`, `--acc`,
 `--chip`, `--line`; text `--ink`/`--ink-2`/`--ink-3`; headings `.label`;
 Space Grotesk for numbers), `kiosk-ios27.html` is iOS-style glass. SVG colours
 in `kiosk.html` come from CSS classes (`.g-line`, `.g-area`, `.ring-fg`, …),
-not from `var()` in SVG attributes.
+not from `var()` in SVG attributes. `kiosk.html` also has a seasonal
+winter motif: `updateClock()` adds `body.winter` in December–February
+(`isWinter()`; force with `?motiv=zima`, disable with `?motiv=nic`) — icy
+background, a snowy fir scene in the top bar (`#winter-scene`) and a few
+falling flakes (`#snow`, built once by `initSnow()`, hidden at night).
 
 ---
 

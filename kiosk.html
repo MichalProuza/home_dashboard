@@ -82,7 +82,7 @@
     /* ── Horní lišta: obří hodiny + datum + tlačítko ───────── */
     .topbar { display: flex; align-items: center; height: 8vmin; padding: 0 0.4vmin; }
     #clock { font-size: 4.2rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-    #datum { margin-left: 2.4vmin; line-height: 1.15; }
+    #datum { flex: 0 0 auto; margin-left: 2.4vmin; line-height: 1.15; white-space: nowrap; }
     #datum .day-name { display: block; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; text-transform: capitalize; }
     #datum .day-date { display: block; font-size: 1.05rem; color: var(--ink-2); }
     /* Tlačítko „obnovit" (velký cíl pro prst) */
@@ -94,6 +94,39 @@
     }
     #refresh-btn:active { opacity: 0.6; }
     body.night #refresh-btn { color: var(--ink-2); background: #1b1b20; }
+
+    /* ── Zimní motiv (prosinec–únor, třídu body.winter nastavuje updateClock) ──
+       Ledové pozadí, zasněžené smrčky v liště a pár pomalu padajících vloček.
+       Vločky jsou jen transform animace (GPU vrstva) a v noci se vypínají. */
+    body.winter { --bg: #e3ecf5; }
+    body.winter.night { --bg: #000000; }
+    #winter-scene { display: none; flex: 0 1 45vmin; min-width: 0; margin-left: auto; height: 8vmin; }
+    body.winter #winter-scene { display: block; }
+    body.winter #refresh-btn { margin-left: 2.4vmin; }
+    .ws-tree  { fill: #2f6b55; }
+    .ws-trunk { fill: #6b4a33; }
+    .ws-snow  { fill: #ffffff; }
+    .ws-flake { fill: #ffffff; stroke: #a9c1dc; stroke-width: 0.5; }
+    body.night .ws-tree  { fill: #1c3a30; }
+    body.night .ws-trunk { fill: #33261c; }
+    body.night .ws-snow  { fill: #6f747c; }
+    body.night .ws-flake { fill: #5a5f68; stroke: none; }
+    #snow { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 5; }
+    body.winter #snow { display: block; }
+    body.night #snow { display: none; }
+    .flake {
+      position: absolute; top: -3vmin; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 0 0 1px rgba(120,150,190,0.35);
+      -webkit-animation: snowfall linear infinite; animation: snowfall linear infinite;
+    }
+    @-webkit-keyframes snowfall {
+      from { -webkit-transform: translate3d(0, 0, 0); }
+      to   { -webkit-transform: translate3d(4vmin, 106vh, 0); }
+    }
+    @keyframes snowfall {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(4vmin, 106vh, 0); }
+    }
 
     /* ── Mřížka dlaždic přes celou obrazovku ───────────────── */
     main {
@@ -255,8 +288,12 @@
   <header class="topbar">
     <span id="clock">--:--</span>
     <span id="datum">&nbsp;</span>
+    <!-- Zimní scenérie — vidět jen s body.winter -->
+    <svg id="winter-scene" viewBox="0 0 340 60" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle class="ws-flake" cx="169" cy="13" r="1.8"/><circle class="ws-flake" cx="28" cy="8" r="2.2"/><circle class="ws-flake" cx="52" cy="27" r="2.2"/><circle class="ws-flake" cx="33" cy="36" r="1.3"/><circle class="ws-flake" cx="23" cy="9" r="1.8"/><circle class="ws-flake" cx="218" cy="8" r="1.3"/><circle class="ws-flake" cx="50" cy="31" r="1.3"/><circle class="ws-flake" cx="293" cy="11" r="1.3"/><circle class="ws-flake" cx="326" cy="7" r="2.2"/><circle class="ws-flake" cx="303" cy="29" r="1.3"/><circle class="ws-flake" cx="117" cy="6" r="2.2"/><circle class="ws-flake" cx="72" cy="22" r="1.8"/><circle class="ws-flake" cx="77" cy="38" r="1.3"/><circle class="ws-flake" cx="296" cy="23" r="2.2"/><circle class="ws-flake" cx="96" cy="10" r="2.2"/><circle class="ws-flake" cx="296" cy="16" r="1.8"/><circle class="ws-flake" cx="53" cy="8" r="2.2"/><circle class="ws-flake" cx="34" cy="17" r="1.8"/><circle class="ws-flake" cx="276" cy="31" r="1.8"/><circle class="ws-flake" cx="242" cy="33" r="1.8"/><circle class="ws-flake" cx="157" cy="19" r="1.3"/><circle class="ws-flake" cx="128" cy="9" r="2.2"/><circle class="ws-flake" cx="157" cy="37" r="1.8"/><circle class="ws-flake" cx="179" cy="32" r="1.8"/><g transform="translate(34 60) scale(0.8)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -25 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -28 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -36 L-8 -19 L8 -19 Z"/><path class="ws-snow" d="M0 -36 L-5 -25 Q-2 -28 0 -25 Q2 -28 5 -25 Z"/><path class="ws-snow" d="M0 -28 L-7 -17 Q-3 -20 0 -16 Q3 -20 7 -17 Z"/></g><g transform="translate(78 60) scale(1)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -32 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -38 L-11 -14 L11 -14 Z"/><path class="ws-tree" d="M0 -48 L-8 -26 L8 -26 Z"/><path class="ws-snow" d="M0 -48 L-5 -34 Q-2 -37 0 -33 Q2 -37 5 -34 Z"/><path class="ws-snow" d="M0 -38 L-7 -23 Q-3 -26 0 -22 Q3 -26 7 -23 Z"/></g><g transform="translate(112 60) scale(0.85)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -24 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -27 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -34 L-8 -18 L8 -18 Z"/><path class="ws-snow" d="M0 -34 L-5 -24 Q-2 -26 0 -23 Q2 -26 5 -24 Z"/><path class="ws-snow" d="M0 -27 L-7 -16 Q-3 -19 0 -15 Q3 -19 7 -16 Z"/></g><g transform="translate(176 60) scale(0.95)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -30 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -35 L-11 -13 L11 -13 Z"/><path class="ws-tree" d="M0 -44 L-8 -24 L8 -24 Z"/><path class="ws-snow" d="M0 -44 L-5 -31 Q-2 -34 0 -30 Q2 -34 5 -31 Z"/><path class="ws-snow" d="M0 -35 L-7 -21 Q-3 -24 0 -20 Q3 -24 7 -21 Z"/></g><g transform="translate(236 60) scale(1)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -33 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -40 L-11 -15 L11 -15 Z"/><path class="ws-tree" d="M0 -50 L-8 -27 L8 -27 Z"/><path class="ws-snow" d="M0 -50 L-5 -36 Q-2 -39 0 -35 Q2 -39 5 -36 Z"/><path class="ws-snow" d="M0 -40 L-7 -24 Q-3 -28 0 -23 Q3 -28 7 -24 Z"/></g><g transform="translate(270 60) scale(0.8)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -25 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -28 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -36 L-8 -19 L8 -19 Z"/><path class="ws-snow" d="M0 -36 L-5 -25 Q-2 -28 0 -25 Q2 -28 5 -25 Z"/><path class="ws-snow" d="M0 -28 L-7 -17 Q-3 -20 0 -16 Q3 -20 7 -17 Z"/></g><g transform="translate(312 60) scale(0.9)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -29 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -33 L-11 -12 L11 -12 Z"/><path class="ws-tree" d="M0 -42 L-8 -23 L8 -23 Z"/><path class="ws-snow" d="M0 -42 L-5 -30 Q-2 -32 0 -29 Q2 -32 5 -30 Z"/><path class="ws-snow" d="M0 -33 L-7 -20 Q-3 -23 0 -19 Q3 -23 7 -20 Z"/></g><path class="ws-snow" d="M0 60 L0 54 Q40 45 85 53 Q130 60 180 52 Q240 43 290 52 Q320 57 340 53 L340 60 Z"/></svg>
     <button id="refresh-btn" type="button" onclick="refreshNow()">↻ obnovit</button>
   </header>
+
+  <div id="snow"></div>
 
   <main>
     <section class="tile t-weather area-weather">
@@ -379,6 +416,28 @@ var DAY_ABBR = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
 
 var _datumHtml = '';
 
+// Zimní motiv: prosinec–únor. Na zkoušku jde vynutit ?motiv=zima / vypnout ?motiv=nic
+function isWinter(now) {
+  if (location.search.indexOf('motiv=zima') !== -1) return true;
+  if (location.search.indexOf('motiv=nic') !== -1) return false;
+  var m = now.getMonth();
+  return m === 11 || m <= 1;
+}
+
+// Padající vločky — pár bílých teček, vytvoří se jednou (viditelnost řídí CSS)
+function initSnow() {
+  var box = document.getElementById('snow'), html = '';
+  for (var i = 0; i < 14; i++) {
+    var size = (0.6 + (i % 4) * 0.22).toFixed(2);       // vmin
+    var dur = 22 + (i * 7) % 19;                        // 22–40 s
+    var delay = -((i * 11) % dur);                      // záporné = rozmístit hned po obrazovce
+    html += '<span class="flake" style="left:' + ((i * 7.3 + 2) % 100).toFixed(1) + '%;width:' + size + 'vmin;height:' + size + 'vmin;'
+      + '-webkit-animation-duration:' + dur + 's;animation-duration:' + dur + 's;'
+      + '-webkit-animation-delay:' + delay + 's;animation-delay:' + delay + 's"></span>';
+  }
+  box.innerHTML = html;
+}
+
 function updateClock() {
   var now = new Date();
   document.getElementById('clock').textContent =
@@ -392,6 +451,7 @@ function updateClock() {
   // Noční ztmavení 22–6 h (iOS 12 nemá časové automatizace Zkratek)
   var h = now.getHours();
   var cls = (h >= 22 || h < 6) ? 'night' : '';
+  if (isWinter(now)) cls += (cls ? ' ' : '') + 'winter';
   if (document.body.className !== cls) document.body.className = cls;
 }
 
@@ -819,6 +879,7 @@ function initAll() {
   }));
 }
 
+initSnow();
 updateClock();
 setInterval(updateClock, 1000);
 initAll();
