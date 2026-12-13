@@ -6,83 +6,134 @@
   <!-- Celoobrazovkový režim po "Přidat na plochu" -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f5f2ec" />
+  <meta name="theme-color" content="#efebe4" />
   <title>Dashboard — kiosk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     /* Kiosk verze pro staré prohlížeče (iPad Air 1 / Safari 12):
        žádný optional chaining, žádný flex gap, vše ES2017.
+       Vzhled „bento": barevné zaoblené dlaždice, tučná čísla (Space Grotesk),
+       plné barvy bez průhlednosti a blur (šetří A7 GPU). V noci (22–6 h) jsou
+       dlaždice černé a barvu nese jen písmo — málo svítí, ale dá se číst.
        Layout je zamčený na výšku obrazovky — vše nad foldem, bez scrollování:
-       písmo se škáluje přes vmin, obsah teče do sloupců (3 na šířku, 2 na výšku). */
+       písmo se škáluje přes vmin, mezery přes margin / grid-gap. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --ink: #0a0a0a;
-      --ink-mid: #3a3a3a;
-      --ink-light: #888;
-      --ink-faint: #ccc;
-      --paper: #f5f2ec;
-      --paper-dark: #e8e4db;
-      --rule: #d0ccc3;
+      --bg: #efebe4;
+      --ink: #111114;        /* hlavní text */
+      --ink-2: #4a4a52;      /* vedlejší text */
+      --ink-3: #85858f;      /* popisky, čas aktualizace */
+      --red: #c4281c;
+      --green: #1f8a4c;
+      --orange: #c96a00;
     }
+    body.night {
+      --bg: #000000;
+      --ink: #cfcfd4;
+      --ink-2: #9a9aa3;
+      --ink-3: #5f5f69;
+      --red: #ff6b5e;
+      --green: #55c98a;
+      --orange: #f0a03c;
+    }
+
+    /* Barvy dlaždic: --tile = podklad, --acc = akcent (nadpis, graf, odznaky),
+       --chip = vnořené plošky, --line = oddělovače */
+    .tile       { --tile: #ffffff; --acc: #111114; --chip: #f1eee8; --line: #e4e0d8; }
+    .t-weather  { --tile: #cfe2ff; --acc: #1552c4; --chip: #e6f0ff; --line: #b4cdf3; }
+    .t-home     { --tile: #cdeedb; --acc: #0f7a48; --chip: #e5f7ed; --line: #b0dcc4; }
+    .t-solar    { --tile: #ffe27a; --acc: #8a5a00; --chip: #fff0b5; --line: #ecc94f; }
+    .t-cal      { --tile: #e2d9ff; --acc: #5a35d6; --chip: #f0ebff; --line: #cbbdf5; }
+    .t-menu     { --tile: #ffd8c6; --acc: #b8430f; --chip: #ffe9df; --line: #f2bfa7; }
+    .t-zs       { --tile: #ffffff; --acc: #c2255c; --chip: #ffe3ec; --line: #e4e0d8; }
+    .t-todo     { --tile: #ffffff; --acc: #111114; --chip: #f1eee8; --line: #e4e0d8; }
+    .t-gate     { --tile: #16161a; --acc: #ffffff; --chip: #2a2a31; --line: #2f2f37; --ink: #f4f4f6; --ink-2: #b9b9c2; --ink-3: #8a8a94; --red: #ff6b5e; --green: #55c98a; }
+
+    body.night .tile      { --tile: #101013; --chip: #1b1b20; --line: #25252b; --ink: #cfcfd4; --ink-2: #9a9aa3; --ink-3: #5f5f69; }
+    body.night .t-weather { --acc: #86b0ff; }
+    body.night .t-home    { --acc: #6fd3a3; }
+    body.night .t-solar   { --acc: #eec654; }
+    body.night .t-cal     { --acc: #b3a0ff; }
+    body.night .t-menu    { --acc: #ff9f7a; }
+    body.night .t-zs      { --acc: #ff8fb3; }
+    body.night .t-todo    { --acc: #cfcfd4; }
+    body.night .t-gate    { --acc: #cfcfd4; }
 
     html { font-size: 2vmin; height: 100%; }
     body {
-      font-family: 'Spectral', serif;
-      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--ink);
       height: 100%;
       overflow: hidden;
-      padding: 1.4vmin 1.8vmin;
+      padding: 1.6vmin 1.8vmin;
       -webkit-font-smoothing: antialiased;
     }
-    /* Noční režim 22–6 h: tmavý papír + světlé písmo (čitelné, málo svítí).
-       Pouhé ztmavení filtrem bylo nečitelné. */
-    body.night {
-      --ink: #c9c5bc;
-      --ink-mid: #a39f96;
-      --ink-light: #716e67;
-      --ink-faint: #4b4944;
-      --paper: #0e0d0c;
-      --paper-dark: #1d1c19;
-      --rule: #2f2d29;
-      background: #0e0d0c;
-    }
-
-    /* Horní lišta: výrazné hodiny + datum na jednom řádku */
-    .topbar { display: table; width: 100%; border-bottom: 3px solid var(--ink); padding-bottom: 1vmin; }
-    #clock {
-      display: table-cell;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 3.4rem; font-weight: 500; letter-spacing: 0.02em; line-height: 1;
-      white-space: nowrap; width: 1%;
+    /* Čísla a nadpisy */
+    #clock, .label, .day-name, .w-now, .w-hour-temp, .forecast-temps, .nm-temp,
+    .gw-power, .gw-ring-pct, .gw-cell-val, .menu-day-name, .ev-date, .gate-pill {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-variant-numeric: tabular-nums;
     }
-    #datum {
-      display: table-cell; vertical-align: bottom; text-align: right;
-      font-style: italic; color: var(--ink-mid); font-size: 1.3rem;
-    }
 
-    /* Tlačítko „obnovit" vpravo v liště (velký cíl pro prst) */
-    .topbar-btn { display: table-cell; vertical-align: bottom; width: 1%; padding-left: 2vmin; }
+    /* ── Horní lišta: obří hodiny + datum + tlačítko ───────── */
+    .topbar { display: flex; align-items: center; height: 8vmin; padding: 0 0.4vmin; }
+    #clock { font-size: 4.2rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    #datum { flex: 0 0 auto; margin-left: 2.4vmin; line-height: 1.15; white-space: nowrap; }
+    #datum .day-name { display: block; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; text-transform: capitalize; }
+    #datum .day-date { display: block; font-size: 1.05rem; color: var(--ink-2); }
+    /* Tlačítko „obnovit" (velký cíl pro prst) */
     #refresh-btn {
-      -webkit-appearance: none; border-radius: 0; cursor: pointer;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap;
-      color: var(--ink); background: transparent; border: 2px solid var(--ink);
-      padding: 1vmin 1.6vmin;
+      -webkit-appearance: none; cursor: pointer; margin-left: auto;
+      font-family: inherit; font-size: 1rem; font-weight: 700; white-space: nowrap;
+      color: var(--bg); background: var(--ink); border: none; border-radius: 5vmin;
+      padding: 1.4vmin 2.6vmin;
     }
-    #refresh-btn:active { background: var(--paper-dark); }
+    #refresh-btn:active { opacity: 0.6; }
+    body.night #refresh-btn { color: var(--ink-2); background: #1b1b20; }
 
-    /* Pevná mřížka přes celou obrazovku — každá sekce má své místo
-       a vyplní celou buňku (Safari 12 umí grid-template-areas i grid-gap) */
+    /* ── Zimní motiv (prosinec–únor, třídu body.winter nastavuje updateClock) ──
+       Ledové pozadí, zasněžené smrčky v liště a pár pomalu padajících vloček.
+       Vločky jsou jen transform animace (GPU vrstva) a v noci se vypínají. */
+    body.winter { --bg: #e3ecf5; }
+    body.winter.night { --bg: #000000; }
+    #winter-scene { display: none; flex: 0 1 45vmin; min-width: 0; margin-left: auto; height: 8vmin; }
+    body.winter #winter-scene { display: block; }
+    body.winter #refresh-btn { margin-left: 2.4vmin; }
+    .ws-tree  { fill: #2f6b55; }
+    .ws-trunk { fill: #6b4a33; }
+    .ws-snow  { fill: #ffffff; }
+    .ws-flake { fill: #ffffff; stroke: #a9c1dc; stroke-width: 0.5; }
+    body.night .ws-tree  { fill: #1c3a30; }
+    body.night .ws-trunk { fill: #33261c; }
+    body.night .ws-snow  { fill: #6f747c; }
+    body.night .ws-flake { fill: #5a5f68; stroke: none; }
+    #snow { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 5; }
+    body.winter #snow { display: block; }
+    body.night #snow { display: none; }
+    .flake {
+      position: absolute; top: -3vmin; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 0 0 1px rgba(120,150,190,0.35);
+      -webkit-animation: snowfall linear infinite; animation: snowfall linear infinite;
+    }
+    @-webkit-keyframes snowfall {
+      from { -webkit-transform: translate3d(0, 0, 0); }
+      to   { -webkit-transform: translate3d(4vmin, 106vh, 0); }
+    }
+    @keyframes snowfall {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(4vmin, 106vh, 0); }
+    }
+
+    /* ── Mřížka dlaždic přes celou obrazovku ───────────────── */
     main {
       margin-top: 1.4vmin;
-      height: calc(100% - 10vmin);
+      height: calc(100% - 9.4vmin);
       display: grid;
-      grid-gap: 2.4vmin;
+      grid-gap: 1.6vmin;
       grid-template-columns: 1fr 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       grid-template-areas:
@@ -92,7 +143,8 @@
     @media (orientation: portrait) {
       main {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr 1fr 1fr;
+        /* prostřední řada je vyšší — kalendář + úkoly potřebují nejvíc místa */
+        grid-template-rows: 0.9fr 1.1fr 1fr;
         grid-template-areas:
           "weather netatmo"
           "growatt cal"
@@ -103,102 +155,132 @@
     .area-netatmo { grid-area: netatmo; }
     .area-growatt { grid-area: growatt; }
     .area-cal     { grid-area: cal; }
-    .area-zs      { grid-area: zs; }
-    .cell-stack   { display: flex; flex-direction: column; overflow: hidden; }
-    .cell-stack section:first-child { flex: 1 1 auto; margin-bottom: 1.6vmin; }
     .area-mid     { grid-area: mid; }
+    .area-zs      { grid-area: zs; }
+    /* Dvě dlaždice nad sebou v jedné buňce (bez flex gap) */
+    .cell-stack { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+    .cell-stack > .tile:first-child { flex: 1 1 auto; margin-bottom: 1.6vmin; }
+    .cell-stack > .tile:last-child { flex: 0 1 auto; }
 
-    section {
+    .tile {
       display: flex; flex-direction: column;
-      overflow: hidden; min-height: 0;
+      overflow: hidden; min-height: 0; min-width: 0;
+      background: var(--tile); color: var(--ink);
+      border-radius: 3vmin;
+      padding: 1.6vmin 1.8vmin 1.3vmin;
     }
     .content { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-    /* Nadpis sekce = plný inkoustový pruh (v nočním režimu se přes proměnné sám invertuje) */
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
-      color: var(--paper); background: var(--ink);
-      padding: 0.55vmin 0.9vmin; margin-bottom: 1vmin;
+    .label {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--acc); margin-bottom: 1vmin; white-space: nowrap;
     }
-    .notice { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-light); font-style: italic; }
-    /* "data z HH:MM" se drží u spodního okraje buňky */
-    .updated { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--ink-faint); margin-top: auto; padding-top: 0.6vmin; }
-    .updated.stale { color: #b3261e; font-weight: 700; }
-    body.night .updated.stale { color: #e5675c; }
-    .meteo-stale { color: #b3261e; font-weight: 700; }
-    body.night .meteo-stale { color: #e5675c; }
+    .label .ico { margin-right: 0.5rem; }
+    .notice { font-size: 0.84rem; color: var(--ink-2); }
+    /* "data z HH:MM" se drží u spodního okraje dlaždice */
+    .updated { font-size: 0.6rem; color: var(--ink-3); margin-top: auto; padding-top: 0.6vmin; font-variant-numeric: tabular-nums; }
+    .updated.stale, .meteo-stale { color: var(--red); font-weight: 700; }
 
-    /* Počasí — trojice dominantních teplot: teď / 10:00 / 14:00 */
-    .w-trio { display: table; width: 100%; table-layout: fixed; margin-bottom: 0.9vmin; }
-    .w-cell { display: table-cell; text-align: center; vertical-align: bottom; }
-    .w-cell:first-child { text-align: left; }
-    .w-cell-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--ink-light); margin-bottom: 0.4vmin;
-    }
-    .w-cell-temp { font-family: 'JetBrains Mono', monospace; font-size: 2.4rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
-    .w-cell-temp.now { font-size: 3rem; }
-    .w-cond { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--ink-mid); margin-bottom: 0.9vmin; }
-    .forecast { display: table; width: 100%; table-layout: fixed; }
-    .forecast-day { display: table-cell; text-align: center; padding: 0.3vmin 0; }
-    .forecast-name { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-light); }
-    .forecast-icon { font-size: 1.15rem; margin: 0.3vmin 0; }
-    .forecast-temps { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    /* ── Počasí ────────────────────────────────────────────── */
+    .w-top { display: flex; align-items: center; margin-bottom: 0.5vmin; }
+    .w-now { font-size: 3.8rem; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+    .w-ico { font-size: 2.3rem; line-height: 1; margin-left: 1vmin; }
+    .w-hours { margin-left: auto; display: flex; }
+    .w-hour { background: var(--chip); border-radius: 1.6vmin; padding: 0.7vmin 1.1vmin; text-align: center; margin-left: 0.8vmin; }
+    .w-hour-label { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); white-space: nowrap; }
+    .w-hour-temp { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .w-cond { font-size: 0.82rem; color: var(--ink-2); margin-bottom: 0.5vmin; }
+    .w-cond.main { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+    .forecast { display: flex; margin: auto -0.4vmin 0; padding-top: 0.6vmin; }
+    .forecast-day { flex: 1 1 0; min-width: 0; text-align: center; background: var(--chip); border-radius: 1.6vmin; padding: 0.5vmin 0; margin: 0 0.4vmin; }
+    .forecast-name { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+    .forecast-icon { font-size: 1.2rem; line-height: 1.3; }
+    .forecast-temps { font-size: 0.74rem; font-weight: 700; }
+    .forecast-temps .lo { color: var(--ink-2); font-weight: 500; }
+    .t-weather .updated { margin-top: 0; }
 
-    /* Netatmo — moduly vedle sebe */
-    .nm-wrap { display: table; width: 100%; border-spacing: 0.8vmin 0; margin: 0 -0.8vmin; }
-    .nm-module { display: table-cell; width: 50%; background: var(--paper-dark); padding: 0.9vmin 1.1vmin; vertical-align: top; }
-    .nm-name { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-light); }
-    .nm-temp { font-family: 'JetBrains Mono', monospace; font-size: 1.9rem; font-weight: 500; margin: 0.2vmin 0; font-variant-numeric: tabular-nums; }
-    .nm-row { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-mid); display: table; width: 100%; }
-    .nm-key { display: table-cell; color: var(--ink-light); }
-    .nm-val { display: table-cell; text-align: right; }
+    /* ── Netatmo ───────────────────────────────────────────── */
+    .nm-wrap { display: flex; margin: 0 -0.4vmin; }
+    .nm-module { flex: 1.2 1 0; min-width: 0; background: var(--chip); border-radius: 1.8vmin; padding: 1vmin 1.1vmin; margin: 0 0.4vmin; }
+    .nm-module.slim { flex-grow: 1; }   /* modul bez teploty (srážkoměr) */
+    .nm-name { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--acc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nm-temp { font-size: 2.1rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+    .nm-temp .unit { font-size: 1.1rem; color: var(--ink-2); }
+    /* Úzký modul (3 vedle sebe): hodnota se zalomí pod popisek, nepřekryje ho */
+    .nm-row { display: flex; flex-wrap: wrap; font-size: 0.72rem; line-height: 1.45; white-space: nowrap; }
+    .nm-key { color: var(--ink-2); margin-right: 0.2rem; }
+    .nm-val { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .nm-val.warn { color: var(--orange); }
+    .nm-val.bad { color: var(--red); }
 
-    /* Tuya */
-    .gate-row { margin-bottom: 0.7vmin; }
-    .gate-ind { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-right: 0.6rem; vertical-align: baseline; }
-    .gate-ind.open { background: #b3261e; }
-    .gate-ind.closed { background: #3a7d44; }
-    .gate-ind.unknown { background: var(--ink-faint); }
-    .gate-text { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 500; }
-    .gate-name { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--ink-light); display: inline; margin-left: 0.6rem; }
+    /* ── Growatt ───────────────────────────────────────────── */
+    .gw-top { display: flex; align-items: center; margin-bottom: 1vmin; }
+    .gw-ring { flex: 0 0 auto; position: relative; width: 5.9rem; height: 5.9rem; margin-right: 1.4vmin; }
+    .gw-ring svg { display: block; width: 100%; height: 100%; }
+    .ring-bg { fill: none; stroke: var(--chip); }
+    .ring-fg { fill: none; stroke: var(--acc); }
+    .gw-ring-in { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .gw-ring-pct { font-size: 1.4rem; font-weight: 700; line-height: 1; }
+    .gw-ring-sub { font-size: 0.54rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin-top: 0.2vmin; white-space: nowrap; }
+    .gw-head { min-width: 0; }
+    .gw-power { font-size: 3rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+    .gw-power-label { font-size: 0.78rem; color: var(--ink-2); margin-top: 0.3vmin; }
+    .gw-today { font-size: 0.74rem; font-weight: 700; margin-top: 0.3vmin; }
+    .gw-today span { font-weight: 400; color: var(--ink-2); }
+    .gw-grid { display: flex; margin: 0 -0.4vmin; }
+    .gw-cell { flex: 1 1 0; min-width: 0; background: var(--chip); border-radius: 1.8vmin; padding: 0.8vmin 1.2vmin; margin: 0 0.4vmin; }
+    .gw-cell-label { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); white-space: nowrap; }
+    .gw-cell-val { font-size: 1.3rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+    .gw-cell-sub { font-size: 0.6rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-    /* Growatt */
-    .gw-main { margin-bottom: 0.8vmin; }
-    .gw-power { font-family: 'JetBrains Mono', monospace; font-size: 2.4rem; font-weight: 500; line-height: 1; display: inline-block; font-variant-numeric: tabular-nums; }
-    .gw-power-label { font-style: italic; color: var(--ink-mid); font-size: 0.84rem; margin-left: 0.6rem; }
-    .gw-grid { display: table; width: 100%; border-spacing: 0.8vmin; margin: 0 -0.8vmin; }
-    .gw-grid-row { display: table-row; }
-    .gw-cell { display: table-cell; width: 50%; background: var(--paper-dark); padding: 0.8vmin 1vmin; vertical-align: top; }
-    .gw-cell-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-light); margin-bottom: 0.2vmin; }
-    .gw-cell-val { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
-    .gw-cell-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--ink-light); margin-top: 0.2vmin; }
-    .batt-wrap { height: 0.3rem; background: var(--paper); margin: 0.4vmin 0 0.3vmin; }
-    .batt-fill { height: 100%; background: var(--ink-mid); }
-
-    /* Graf (SOC / hluk) */
-    .graph-label {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--ink-light); margin: 0.8vmin 0 0.3vmin;
-    }
-    .graph-range { color: var(--ink); float: right; }
+    /* ── 24h graf (SOC / hluk) ─────────────────────────────── */
+    .graph-label { display: flex; justify-content: space-between; font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 1vmin 0 0.3vmin; }
+    .graph-range { color: var(--ink); font-variant-numeric: tabular-nums; }
     .graph-svg { width: 100%; overflow: visible; display: block; }
+    /* Barvy grafu přes třídy — var() v SVG atributech Safari 12 spolehlivě neumí */
+    .g-area { fill: var(--acc); fill-opacity: 0.16; stroke: none; }
+    .g-line { fill: none; stroke: var(--acc); }
+    .g-tick { fill: var(--ink-3); }
 
-    /* Kalendář / akce / jídelníček */
-    .ev-row { display: table; width: 100%; margin-bottom: 0.5vmin; }
-    .ev-date { display: table-cell; width: 4.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink-light); white-space: nowrap; vertical-align: top; padding-top: 0.15rem; }
-    .ev-title { display: table-cell; font-size: 0.88rem; }
-    .ev-loc { font-size: 0.72rem; color: var(--ink-light); font-style: italic; }
-    .menu-day-name { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-light); margin-bottom: 0.4vmin; }
-    .menu-meal { font-size: 0.86rem; margin-bottom: 0.25vmin; }
+    /* ── Seznamy (kalendář / akce ZŠ) ──────────────────────── */
+    .ev-row { display: flex; align-items: flex-start; padding: 0.5vmin 0; }
+    .ev-row + .ev-row { border-top: 1px solid var(--line); }
+    .ev-date {
+      flex: 0 0 auto; width: 4.5rem; margin-right: 0.8rem; text-align: center;
+      font-size: 0.66rem; font-weight: 700; white-space: nowrap; line-height: 1.5;
+      color: var(--acc); background: var(--chip); border-radius: 2vmin;
+      font-variant-numeric: tabular-nums;
+    }
+    .ev-row.today .ev-date { color: var(--tile); background: var(--acc); }
+    .ev-title { flex: 1 1 auto; min-width: 0; font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+    .ev-time { font-weight: 700; color: var(--acc); margin-right: 0.35rem; font-variant-numeric: tabular-nums; }
+    .ev-loc { display: block; font-size: 0.7rem; font-weight: 400; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Microsoft To Do */
-    .todo-row { display: table; width: 100%; margin-bottom: 0.5vmin; }
-    .todo-due { display: table-cell; width: 3.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--ink-light); white-space: nowrap; vertical-align: top; padding-top: 0.15rem; }
-    .todo-due.overdue { color: #b3261e; }
-    .todo-title { display: table-cell; font-size: 0.88rem; vertical-align: top; }
+    /* ── Jídelníček ────────────────────────────────────────── */
+    .menu-day-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4vmin; }
+    .menu-meal { font-size: 0.82rem; line-height: 1.25; padding: 0.4vmin 0; }
+    .menu-meal + .menu-meal { border-top: 1px solid var(--line); }
+
+    /* ── Microsoft To Do ───────────────────────────────────── */
+    .todo-row { display: flex; align-items: center; padding: 0.4vmin 0; }
+    .todo-row + .todo-row { border-top: 1px solid var(--line); }
+    .todo-dot { flex: 0 0 auto; width: 0.85rem; height: 0.85rem; margin-right: 0.7rem; border-radius: 50%; border: 0.15rem solid var(--ink-3); }
+    .todo-row.important .todo-dot { border-color: var(--orange); background: var(--orange); }
+    .todo-title { flex: 1 1 auto; min-width: 0; font-size: 0.84rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .todo-row.important .todo-title { font-weight: 700; }
+    .todo-due { flex: 0 0 auto; margin-left: 0.7rem; font-size: 0.66rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .todo-due.overdue { color: var(--red); }
+
+    /* ── Tuya (brána / garáž) ──────────────────────────────── */
+    .gate-row { display: flex; align-items: center; padding: 0.45vmin 0; }
+    .gate-name { flex: 1 1 auto; min-width: 0; font-size: 0.92rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gate-name span { font-weight: 400; color: var(--ink-3); }
+    .gate-pill {
+      flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
+      border-radius: 3vmin; padding: 0.45vmin 1.3vmin; background: var(--chip); color: var(--ink-2);
+    }
+    .gate-pill.open { background: var(--red); color: #16161a; }
+    .gate-pill.closed { color: var(--green); }
+    body.night .gate-pill.open { background: #4a1712; color: var(--red); }
   </style>
 </head>
 <body>
@@ -206,49 +288,53 @@
   <header class="topbar">
     <span id="clock">--:--</span>
     <span id="datum">&nbsp;</span>
-    <span class="topbar-btn"><button id="refresh-btn" type="button" onclick="refreshNow()">↻ obnovit</button></span>
+    <!-- Zimní scenérie — vidět jen s body.winter -->
+    <svg id="winter-scene" viewBox="0 0 340 60" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle class="ws-flake" cx="169" cy="13" r="1.8"/><circle class="ws-flake" cx="28" cy="8" r="2.2"/><circle class="ws-flake" cx="52" cy="27" r="2.2"/><circle class="ws-flake" cx="33" cy="36" r="1.3"/><circle class="ws-flake" cx="23" cy="9" r="1.8"/><circle class="ws-flake" cx="218" cy="8" r="1.3"/><circle class="ws-flake" cx="50" cy="31" r="1.3"/><circle class="ws-flake" cx="293" cy="11" r="1.3"/><circle class="ws-flake" cx="326" cy="7" r="2.2"/><circle class="ws-flake" cx="303" cy="29" r="1.3"/><circle class="ws-flake" cx="117" cy="6" r="2.2"/><circle class="ws-flake" cx="72" cy="22" r="1.8"/><circle class="ws-flake" cx="77" cy="38" r="1.3"/><circle class="ws-flake" cx="296" cy="23" r="2.2"/><circle class="ws-flake" cx="96" cy="10" r="2.2"/><circle class="ws-flake" cx="296" cy="16" r="1.8"/><circle class="ws-flake" cx="53" cy="8" r="2.2"/><circle class="ws-flake" cx="34" cy="17" r="1.8"/><circle class="ws-flake" cx="276" cy="31" r="1.8"/><circle class="ws-flake" cx="242" cy="33" r="1.8"/><circle class="ws-flake" cx="157" cy="19" r="1.3"/><circle class="ws-flake" cx="128" cy="9" r="2.2"/><circle class="ws-flake" cx="157" cy="37" r="1.8"/><circle class="ws-flake" cx="179" cy="32" r="1.8"/><g transform="translate(34 60) scale(0.8)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -25 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -28 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -36 L-8 -19 L8 -19 Z"/><path class="ws-snow" d="M0 -36 L-5 -25 Q-2 -28 0 -25 Q2 -28 5 -25 Z"/><path class="ws-snow" d="M0 -28 L-7 -17 Q-3 -20 0 -16 Q3 -20 7 -17 Z"/></g><g transform="translate(78 60) scale(1)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -32 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -38 L-11 -14 L11 -14 Z"/><path class="ws-tree" d="M0 -48 L-8 -26 L8 -26 Z"/><path class="ws-snow" d="M0 -48 L-5 -34 Q-2 -37 0 -33 Q2 -37 5 -34 Z"/><path class="ws-snow" d="M0 -38 L-7 -23 Q-3 -26 0 -22 Q3 -26 7 -23 Z"/></g><g transform="translate(112 60) scale(0.85)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -24 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -27 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -34 L-8 -18 L8 -18 Z"/><path class="ws-snow" d="M0 -34 L-5 -24 Q-2 -26 0 -23 Q2 -26 5 -24 Z"/><path class="ws-snow" d="M0 -27 L-7 -16 Q-3 -19 0 -15 Q3 -19 7 -16 Z"/></g><g transform="translate(176 60) scale(0.95)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -30 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -35 L-11 -13 L11 -13 Z"/><path class="ws-tree" d="M0 -44 L-8 -24 L8 -24 Z"/><path class="ws-snow" d="M0 -44 L-5 -31 Q-2 -34 0 -30 Q2 -34 5 -31 Z"/><path class="ws-snow" d="M0 -35 L-7 -21 Q-3 -24 0 -20 Q3 -24 7 -21 Z"/></g><g transform="translate(236 60) scale(1)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -33 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -40 L-11 -15 L11 -15 Z"/><path class="ws-tree" d="M0 -50 L-8 -27 L8 -27 Z"/><path class="ws-snow" d="M0 -50 L-5 -36 Q-2 -39 0 -35 Q2 -39 5 -36 Z"/><path class="ws-snow" d="M0 -40 L-7 -24 Q-3 -28 0 -23 Q3 -28 7 -24 Z"/></g><g transform="translate(270 60) scale(0.8)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -25 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -28 L-11 -10 L11 -10 Z"/><path class="ws-tree" d="M0 -36 L-8 -19 L8 -19 Z"/><path class="ws-snow" d="M0 -36 L-5 -25 Q-2 -28 0 -25 Q2 -28 5 -25 Z"/><path class="ws-snow" d="M0 -28 L-7 -17 Q-3 -20 0 -16 Q3 -20 7 -17 Z"/></g><g transform="translate(312 60) scale(0.9)"><rect class="ws-trunk" x="-2" y="-8" width="4" height="8"/><path class="ws-tree" d="M0 -29 L-14 -6 L14 -6 Z"/><path class="ws-tree" d="M0 -33 L-11 -12 L11 -12 Z"/><path class="ws-tree" d="M0 -42 L-8 -23 L8 -23 Z"/><path class="ws-snow" d="M0 -42 L-5 -30 Q-2 -32 0 -29 Q2 -32 5 -30 Z"/><path class="ws-snow" d="M0 -33 L-7 -20 Q-3 -23 0 -19 Q3 -23 7 -20 Z"/></g><path class="ws-snow" d="M0 60 L0 54 Q40 45 85 53 Q130 60 180 52 Q240 43 290 52 Q320 57 340 53 L340 60 Z"/></svg>
+    <button id="refresh-btn" type="button" onclick="refreshNow()">↻ obnovit</button>
   </header>
 
+  <div id="snow"></div>
+
   <main>
-    <section class="area-weather">
-      <div class="section-label">Počasí — Vranov u Brna</div>
+    <section class="tile t-weather area-weather">
+      <div class="label"><span class="ico">⛅</span>Počasí — Vranov u Brna</div>
       <div id="weather-content" class="content"><div class="notice">načítám…</div></div>
     </section>
 
-    <section class="area-netatmo">
-      <div class="section-label">Doma — Netatmo</div>
+    <section class="tile t-home area-netatmo">
+      <div class="label"><span class="ico">🏠</span>Doma — Netatmo</div>
       <div id="netatmo-content" class="content"><div class="notice">načítám…</div></div>
     </section>
 
-    <section class="area-growatt">
-      <div class="section-label">Fotovoltaika</div>
+    <section class="tile t-solar area-growatt">
+      <div class="label"><span class="ico">⚡</span>Fotovoltaika</div>
       <div id="growatt-content" class="content"><div class="notice">načítám…</div></div>
     </section>
 
     <div class="cell-stack area-cal">
-      <section>
-        <div class="section-label">Kalendář</div>
+      <section class="tile t-cal">
+        <div class="label"><span class="ico">📅</span>Kalendář</div>
         <div id="cal-content" class="content"><div class="notice">načítám…</div></div>
       </section>
-      <section>
-        <div class="section-label">Microsoft To Do</div>
+      <section class="tile t-todo">
+        <div class="label"><span class="ico">✓</span>Microsoft To Do</div>
         <div id="mstodo-content" class="content"><div class="notice">načítám…</div></div>
       </section>
     </div>
 
     <div class="cell-stack area-mid">
-      <section>
-        <div class="section-label">Jídelníček MŠ</div>
+      <section class="tile t-menu">
+        <div class="label"><span class="ico">🍽</span>Jídelníček MŠ</div>
         <div id="menu-content" class="content"><div class="notice">načítám…</div></div>
       </section>
-      <section>
-        <div class="section-label">Brána a garáž</div>
+      <section class="tile t-gate">
+        <div class="label"><span class="ico">🚪</span>Brána a garáž</div>
         <div id="tuya-content" class="content"><div class="notice">načítám…</div></div>
       </section>
     </div>
 
-    <section class="area-zs">
-      <div class="section-label">Plán akcí ZŠ</div>
+    <section class="tile t-zs area-zs">
+      <div class="label"><span class="ico">🎒</span>Plán akcí ZŠ</div>
       <div id="zs-content" class="content"><div class="notice">načítám…</div></div>
     </section>
   </main>
@@ -328,15 +414,45 @@ var CZ_DAYS = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek
 var CZ_MONTHS = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
 var DAY_ABBR = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
 
+var _datumHtml = '';
+
+// Zimní motiv: prosinec–únor. Na zkoušku jde vynutit ?motiv=zima / vypnout ?motiv=nic
+function isWinter(now) {
+  if (location.search.indexOf('motiv=zima') !== -1) return true;
+  if (location.search.indexOf('motiv=nic') !== -1) return false;
+  var m = now.getMonth();
+  return m === 11 || m <= 1;
+}
+
+// Padající vločky — pár bílých teček, vytvoří se jednou (viditelnost řídí CSS)
+function initSnow() {
+  var box = document.getElementById('snow'), html = '';
+  for (var i = 0; i < 14; i++) {
+    var size = (0.6 + (i % 4) * 0.22).toFixed(2);       // vmin
+    var dur = 22 + (i * 7) % 19;                        // 22–40 s
+    var delay = -((i * 11) % dur);                      // záporné = rozmístit hned po obrazovce
+    html += '<span class="flake" style="left:' + ((i * 7.3 + 2) % 100).toFixed(1) + '%;width:' + size + 'vmin;height:' + size + 'vmin;'
+      + '-webkit-animation-duration:' + dur + 's;animation-duration:' + dur + 's;'
+      + '-webkit-animation-delay:' + delay + 's;animation-delay:' + delay + 's"></span>';
+  }
+  box.innerHTML = html;
+}
+
 function updateClock() {
   var now = new Date();
   document.getElementById('clock').textContent =
     now.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
-  document.getElementById('datum').textContent =
-    CZ_DAYS[now.getDay()] + ' ' + now.getDate() + '. ' + CZ_MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+  var datum = '<span class="day-name">' + CZ_DAYS[now.getDay()] + '</span>'
+    + '<span class="day-date">' + now.getDate() + '. ' + CZ_MONTHS[now.getMonth()] + ' ' + now.getFullYear() + '</span>';
+  if (datum !== _datumHtml) {   // nepřepisovat DOM každou sekundu
+    _datumHtml = datum;
+    document.getElementById('datum').innerHTML = datum;
+  }
   // Noční ztmavení 22–6 h (iOS 12 nemá časové automatizace Zkratek)
   var h = now.getHours();
-  document.body.className = (h >= 22 || h < 6) ? 'night' : '';
+  var cls = (h >= 22 || h < 6) ? 'night' : '';
+  if (isWinter(now)) cls += (cls ? ' ' : '') + 'winter';
+  if (document.body.className !== cls) document.body.className = cls;
 }
 
 // ── Počasí (weather.json z větve data) ───────────────────
@@ -380,18 +496,19 @@ function fetchWeather() {
   return fetchDataJson('weather.json').then(function (w) {
     var c = w.current, d = w.daily;
     if (!c || !d) throw new Error(w.error || 'bez dat');
-    function trioCell(label, temp, cls) {
-      return '<div class="w-cell"><div class="w-cell-label">' + label + '</div>'
-        + '<div class="w-cell-temp' + (cls || '') + '">' + (temp === null ? '–' : Math.round(temp) + '°') + '</div></div>';
+    function deg(t) { return (t === null || t === undefined) ? '–' : Math.round(t) + '°'; }
+    function hourCell(label, temp) {
+      return '<div class="w-hour"><div class="w-hour-label">' + label + '</div>'
+        + '<div class="w-hour-temp">' + deg(temp) + '</div></div>';
     }
     var hrs = getHoursForecast(w.hourly);
-    var html = '<div class="w-trio">' + trioCell('teď', c.temperature_2m, ' now');
+    var html = '<div class="w-top"><div class="w-now">' + deg(c.temperature_2m) + '</div>';
     if (hrs) {
-      html += trioCell(hrs.label + ' 10:00', hrs.t10) + trioCell(hrs.label + ' 14:00', hrs.t14);
+      html += '<div class="w-hours">' + hourCell(hrs.label + ' 10:00', hrs.t10) + hourCell(hrs.label + ' 14:00', hrs.t14) + '</div>';
     }
     html += '</div>'
-      + '<div class="w-cond">' + esc(WMO[c.weather_code] || '–')
-      + ' · 💨 ' + Math.round(c.wind_speed_10m) + ' km/h · 💧 ' + esc(c.relative_humidity_2m) + ' %</div>';
+      + '<div class="w-cond main">' + (WMO_ICON[c.weather_code] || '') + ' ' + esc(WMO[c.weather_code] || '–') + '</div>'
+      + '<div class="w-cond">💨 ' + Math.round(c.wind_speed_10m) + ' km/h · 💧 ' + esc(c.relative_humidity_2m) + ' %</div>';
     var rf = getRainForecast(w.hourly);
     if (rf) {
       html += '<div class="w-cond">☔ srážky · 8h ' + rf.h8.toFixed(1) + ' mm · 24h ' + rf.h24.toFixed(1) + ' mm</div>';
@@ -405,7 +522,7 @@ function fetchWeather() {
       var name = i === 0 ? 'Dnes' : i === 1 ? 'Zítra' : (dn ? DAY_ABBR[dn.getDay()] : '–');
       html += '<div class="forecast-day"><div class="forecast-name">' + esc(name) + '</div>'
         + '<div class="forecast-icon">' + (WMO_ICON[d.weather_code[i]] || '–') + '</div>'
-        + '<div class="forecast-temps">' + Math.round(d.temperature_2m_max[i]) + '° / ' + Math.round(d.temperature_2m_min[i]) + '°</div></div>';
+        + '<div class="forecast-temps">' + Math.round(d.temperature_2m_max[i]) + '° <span class="lo">' + Math.round(d.temperature_2m_min[i]) + '°</span></div></div>';
     }
     html += '</div>' + updatedHtml(w.updated, 90);
     el.innerHTML = html;
@@ -463,17 +580,22 @@ function fetchNetatmo() {
     var html = '<div class="nm-wrap">';
     modules.forEach(function (mod) {
       var dd = mod.data || {};
-      html += '<div class="nm-module"><div class="nm-name">' + esc(mod.name) + '</div>';
+      var slim = dd.Temperature === undefined;
+      html += '<div class="nm-module' + (slim ? ' slim' : '') + '"><div class="nm-name">' + esc(mod.name) + '</div>';
       if (dd.Temperature !== undefined) {
-        html += '<div class="nm-temp">' + Number(dd.Temperature).toFixed(1) + '°C</div>';
+        html += '<div class="nm-temp">' + Number(dd.Temperature).toFixed(1) + '<span class="unit">°C</span></div>';
       }
       ['Humidity', 'CO2', 'Noise', 'Pressure', 'Rain', 'sum_rain_1', 'sum_rain_8', 'sum_rain_24'].forEach(function (k) {
         if (dd[k] === undefined || dd[k] === null) return;
         // Srážky ukazujeme na 1 desetinné místo (mm), ostatní zaokrouhleně
         var isRain = (k === 'Rain' || k.indexOf('rain') !== -1);
         var val = isRain ? Number(dd[k]).toFixed(1) : Math.round(Number(dd[k]));
-        html += '<div class="nm-row"><span class="nm-key">' + NLABELS[k] + '</span>'
-          + '<span class="nm-val">' + val + NUNITS[k] + '</span></div>';
+        // CO₂: od 1000 ppm oranžově, od 1500 červeně (čas vyvětrat)
+        var lvl = k === 'CO2' ? (val >= 1500 ? ' bad' : (val >= 1000 ? ' warn' : '')) : '';
+        // V úzkém modulu srážkoměru stačí „teď / 1h / 8h / 24h" (název modulu říká zbytek)
+        var lbl = (slim && isRain) ? NLABELS[k].replace('Srážky ', '') : NLABELS[k];
+        html += '<div class="nm-row"><span class="nm-key">' + lbl + '</span>'
+          + '<span class="nm-val' + lvl + '">' + val + NUNITS[k] + '</span></div>';
       });
       html += '</div>';
     });
@@ -505,13 +627,13 @@ function renderHistoryGraph(points, label, unit) {
   var step6h = 6 * 3600;
   for (var t = Math.ceil(tMin / step6h) * step6h; t <= tMax; t += step6h) {
     var hh = ('0' + new Date(t * 1000).getHours()).slice(-2);
-    labels += '<text x="' + px(t).toFixed(1) + '" y="' + (H + 11) + '" font-size="8" fill="var(--ink-faint)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + hh + ':00</text>';
+    labels += '<text x="' + px(t).toFixed(1) + '" y="' + (H + 11) + '" font-size="8" class="g-tick" text-anchor="middle">' + hh + ':00</text>';
   }
   return '<div><div class="graph-label">' + esc(label)
     + '<span class="graph-range">' + Math.round(minV) + '–' + Math.round(maxV) + ' ' + esc(unit) + '</span></div>'
     + '<svg viewBox="0 0 ' + W + ' ' + (H + 14) + '" class="graph-svg">'
-    + '<path d="' + areaPath + '" fill="var(--paper-dark)" stroke="none"/>'
-    + '<path d="' + linePath + '" fill="none" stroke="var(--ink-mid)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<path d="' + areaPath + '" class="g-area"/>'
+    + '<path d="' + linePath + '" class="g-line" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
     + labels + '</svg></div>';
 }
 
@@ -527,24 +649,31 @@ function fetchGrowatt() {
       w = Math.abs(w);
       return w >= 1000 ? (w / 1000).toFixed(2) + ' kW' : Math.round(w) + ' W';
     }
+    function fmtTotal(kwh) {
+      return kwh >= 10000 ? (kwh / 1000).toFixed(1) + ' MWh' : kwh.toFixed(0) + ' kWh';
+    }
     var battPct = num(dev.battery_pct), battW = num(dev.battery_w);
-    var html = '<div class="gw-main"><span class="gw-power">' + fmtW(num(dev.solar_w)) + '</span>'
-      + '<span class="gw-power-label">aktuální výkon</span></div>'
-      + '<div class="gw-grid"><div class="gw-grid-row">'
-      + '<div class="gw-cell"><div class="gw-cell-label">Baterie</div>'
-      + '<div class="gw-cell-val">' + battPct.toFixed(0) + ' %</div>'
-      + '<div class="batt-wrap"><div class="batt-fill" style="width:' + Math.min(100, Math.max(0, battPct)) + '%"></div></div>'
-      + '<div class="gw-cell-sub">' + (battW > 0 ? '+' : '') + Math.round(battW) + ' W</div></div>'
+    var pct = Math.min(100, Math.max(0, battPct));
+    var CIRC = 263.9;   // obvod kruhu r=42
+    var battSub = battW > 0 ? 'nabíjí ' + Math.round(battW) + ' W' : (battW < 0 ? 'vybíjí ' + Math.round(-battW) + ' W' : 'baterie');
+    var html = '<div class="gw-top"><div class="gw-ring">'
+      + '<svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42" stroke-width="11"/>'
+      + '<circle class="ring-fg" cx="50" cy="50" r="42" stroke-width="11" stroke-linecap="round"'
+      + ' stroke-dasharray="' + (pct / 100 * CIRC).toFixed(1) + ' ' + CIRC + '" transform="rotate(-90 50 50)"/></svg>'
+      + '<div class="gw-ring-in"><div class="gw-ring-pct">' + battPct.toFixed(0) + ' %</div>'
+      + '<div class="gw-ring-sub">' + battSub + '</div></div></div>'
+      + '<div class="gw-head"><div class="gw-power">' + fmtW(num(dev.solar_w)) + '</div>'
+      + '<div class="gw-power-label">aktuální výkon</div>'
+      + '<div class="gw-today">' + num(dev.today_kwh).toFixed(2) + ' kWh <span>dnes · celkem ' + fmtTotal(num(dev.total_kwh)) + '</span></div>'
+      + '</div></div>'
+      + '<div class="gw-grid">'
+      + '<div class="gw-cell"><div class="gw-cell-label">Spotřeba</div>'
+      + '<div class="gw-cell-val">' + fmtW(num(dev.load_w)) + '</div>'
+      + '<div class="gw-cell-sub">dům teď</div></div>'
       + '<div class="gw-cell"><div class="gw-cell-label">Síť · ' + (dev.grid_direction === 'export' ? '↑ export' : '↓ import') + '</div>'
       + '<div class="gw-cell-val">' + fmtW(num(dev.grid_w)) + '</div>'
       + '<div class="gw-cell-sub">↑ ' + num(dev.today_export_kwh).toFixed(1) + ' / ↓ ' + num(dev.today_import_kwh).toFixed(1) + ' kWh dnes</div></div>'
-      + '</div><div class="gw-grid-row">'
-      + '<div class="gw-cell"><div class="gw-cell-label">Spotřeba</div>'
-      + '<div class="gw-cell-val">' + fmtW(num(dev.load_w)) + '</div></div>'
-      + '<div class="gw-cell"><div class="gw-cell-label">Výroba dnes</div>'
-      + '<div class="gw-cell-val">' + num(dev.today_kwh).toFixed(2) + ' kWh</div>'
-      + '<div class="gw-cell-sub">celkem ' + num(dev.total_kwh).toFixed(0) + ' kWh</div></div>'
-      + '</div></div>';
+      + '</div>';
     if (data.soc && data.soc.length > 1) html += renderHistoryGraph(data.soc, 'Baterie / 24h', '%');
     html += updatedHtml(data.updated, 90);
     el.innerHTML = html;
@@ -563,9 +692,9 @@ function fetchTuya() {
     devices.forEach(function (dev) {
       var cls = dev.gate_open === true ? 'open' : dev.gate_open === false ? 'closed' : 'unknown';
       var txt = dev.gate_open === true ? 'OTEVŘENO' : dev.gate_open === false ? 'ZAVŘENO' : 'neznámo';
-      html += '<div class="gate-row"><span class="gate-ind ' + cls + '"></span>'
-        + '<span class="gate-text">' + txt + '</span>'
-        + '<span class="gate-name">' + esc(dev.device_name || '–') + (dev.online === false ? ' · offline' : '') + '</span></div>';
+      html += '<div class="gate-row">'
+        + '<span class="gate-name">' + esc(dev.device_name || '–') + (dev.online === false ? ' <span>· offline</span>' : '') + '</span>'
+        + '<span class="gate-pill ' + cls + '">' + txt + '</span></div>';
     });
     html += updatedHtml(data.updated, 60);
     el.innerHTML = html;
@@ -593,12 +722,12 @@ function fetchCalendar() {
     items.forEach(function (x) {
       var d = x.dt, ev = x.ev;
       var when = DAY_ABBR[d.getDay()] + ' ' + d.getDate() + '. ' + (d.getMonth() + 1) + '.';
-      if (x.timed) {
-        when += '<br>' + d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
-      }
-      html += '<div class="ev-row"><div class="ev-date">' + when + '</div>'
-        + '<div class="ev-title">' + esc(ev.summary)
-        + (ev.location ? ' <span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
+      var time = x.timed
+        ? '<span class="ev-time">' + d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }) + '</span>' : '';
+      var isToday = d.toDateString() === today.toDateString();
+      html += '<div class="ev-row' + (isToday ? ' today' : '') + '"><div class="ev-date">' + (isToday ? 'dnes' : when) + '</div>'
+        + '<div class="ev-title">' + time + esc(ev.summary)
+        + (ev.location ? '<span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
     });
     el.innerHTML = html;
   }).catch(function () {
@@ -655,10 +784,11 @@ function fetchZsCalendar() {
     var html = '';
     events.forEach(function (ev) {
       var d = localDate(ev.date);
-      html += '<div class="ev-row"><div class="ev-date">' + DAY_ABBR[d.getDay()] + ' ' + d.getDate() + '. ' + (d.getMonth() + 1) + '.'
-        + (ev.time ? '<br>' + esc(ev.time) : '') + '</div>'
-        + '<div class="ev-title">' + esc(ev.title)
-        + (ev.location ? ' <span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
+      var isToday = d.getTime() === today.getTime();
+      html += '<div class="ev-row' + (isToday ? ' today' : '') + '"><div class="ev-date">'
+        + (isToday ? 'dnes' : DAY_ABBR[d.getDay()] + ' ' + d.getDate() + '. ' + (d.getMonth() + 1) + '.') + '</div>'
+        + '<div class="ev-title">' + (ev.time ? '<span class="ev-time">' + esc(ev.time) + '</span>' : '') + esc(ev.title)
+        + (ev.location ? '<span class="ev-loc">' + esc(ev.location) + '</span>' : '') + '</div></div>';
     });
     el.innerHTML = html;
   }).catch(function () {
@@ -698,8 +828,9 @@ function fetchMsTodo() {
         }
       }
       html += '<div class="todo-row' + (t.important ? ' important' : '') + '">'
-        + '<div class="' + dueClass + '">' + dueHtml + '</div>'
-        + '<div class="todo-title">' + esc(t.title) + '</div></div>';
+        + '<div class="todo-dot"></div>'
+        + '<div class="todo-title">' + esc(t.title) + '</div>'
+        + (dueHtml ? '<div class="' + dueClass + '">' + dueHtml + '</div>' : '') + '</div>';
     });
     html += updatedHtml(data.updated, 90);
     el.innerHTML = html;
@@ -748,6 +879,7 @@ function initAll() {
   }));
 }
 
+initSnow();
 updateClock();
 setInterval(updateClock, 1000);
 initAll();
