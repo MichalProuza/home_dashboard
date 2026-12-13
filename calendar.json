@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T04:00:43.179643+00:00",
+  "updated": "2026-12-13T07:00:42.160359+00:00",
   "error": null,
   "recurring": [
     {
@@ -21,5 +21,12 @@
       "location": ""
     }
   ],
-  "single": []
+  "single": [
+    {
+      "summary": "Dentální hygiena",
+      "date": "2027-01-12T07:00:00+00:00",
+      "all_day": false,
+      "location": ""
+    }
+  ]
 }
