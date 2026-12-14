@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-13T19:43:11.141787+00:00",
+  "updated": "2026-12-14T04:00:45.493537+00:00",
   "error": null,
   "events": [
-    {
-      "title": "ZŠ - zpívání u vánočního stromu v Útěchově",
-      "date": "2026-12-13",
-      "time": "16:30",
-      "location": "Brno - Útěchov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-zpivani-u-vanocniho-stromu-v-utechove-614_407cs.html"
-    },
     {
       "title": "MŠ - Vánoční příběh",
       "date": "2026-12-15",
@@ -36,6 +29,13 @@
       "time": "00:03",
       "location": "Mateřská škola, Vranov",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-ms-vanocni-prazdniny-499_301cs.html"
+    },
+    {
+      "title": "ZŠ - Divadlo Radost - 5. třída",
+      "date": "2027-01-04",
+      "time": "09:00",
+      "location": "Brno",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-divadlo-radost-5-trida-612_406cs.html"
     }
   ]
 }
