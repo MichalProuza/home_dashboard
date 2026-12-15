@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-15T04:40:44.155069+00:00",
+  "updated": "2026-12-15T04:50:41.961605+00:00",
   "error": null,
   "current": {
-    "time": "2026-12-15T05:30",
+    "time": "2026-12-15T05:45",
     "interval": 900,
     "temperature_2m": 1.1,
     "weather_code": 61,
-    "wind_speed_10m": 3.2,
+    "wind_speed_10m": 3.6,
     "relative_humidity_2m": 98,
-    "precipitation": 0.0
+    "precipitation": 0.1
   },
   "daily": {
     "time": [
