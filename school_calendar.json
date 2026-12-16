@@ -1,14 +1,7 @@
 {
-  "updated": "2026-12-15T04:00:45.206070+00:00",
+  "updated": "2026-12-16T00:55:12.716612+00:00",
   "error": null,
   "events": [
-    {
-      "title": "MŠ - Vánoční příběh",
-      "date": "2026-12-15",
-      "time": "09:00",
-      "location": "Mateřská škola, Vranov",
-      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/ms-vanocni-pribeh-625_414cs.html"
-    },
     {
       "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
       "date": "2026-12-17",
@@ -36,6 +29,13 @@
       "time": "09:00",
       "location": "Brno",
       "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-divadlo-radost-5-trida-612_406cs.html"
+    },
+    {
+      "title": "ZŠ (4.,5.), MŠ výběr - školní plavání",
+      "date": "2027-01-07",
+      "time": "08:00",
+      "location": "Kuřim",
+      "url": "https://www.skolavranov.cz/zakladni-skola/plan-akci-zs/zs-45-ms-vyber-skolni-plavani-538_340cs.html"
     }
   ]
 }
