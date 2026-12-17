@@ -13,7 +13,7 @@ home_dashboard/
 ├── index.html                      # Entire frontend: HTML + CSS + JS in one file
 ├── tasks.html                      # Task manager page (localStorage `dashboard_tasks`)
 ├── kiosk.html                      # Simplified kiosk view for old browsers (Safari 12 / iPad Air 1): ES2017-safe JS, data-branch JSON only (incl. Microsoft To Do via server-side fetch), no localStorage Tasks, built-in night dimming; "bento" look — solid pastel rounded tiles (`.tile` + `.t-weather`/`.t-home`/`.t-solar`/… set `--tile`/`--acc`/`--chip`/`--line`), Space Grotesk numbers + system font, SVG battery ring, black tiles with coloured text at night; no blur/transparency (A7 GPU)
-├── kiosk-ios27.html                # Kiosk view styled after modern iOS (iOS 26/27 "Liquid Glass") but kept Safari 12 / iPad Air 1 compatible: same data sources/logic + ES2017-safe JS as kiosk.html, glass look via translucent cards + light -webkit-backdrop-filter, NO flex gap / clamp() / inset shorthand (margins + grid-gap instead), SF Pro system font
+├── kiosk-ios27.html                # Kiosk styled after modern iOS (iOS 26/27 "Liquid Glass"), Safari 12 / iPad Air 1 compatible: same markup, layout, data logic and ES2017-safe JS as kiosk.html (bento tiles, battery ring, winter motif) — only the CSS differs: tinted translucent glass tiles (rgba `--tile` + `--gloss`/`--edge`, light -webkit-backdrop-filter), gradient background, SF Pro system font, dark glass at night; NO flex gap / clamp() / inset shorthand
 ├── scripts/
 │   ├── fetch_growatt.py            # Solar system data from Growatt API
 │   ├── fetch_tuya.py               # Tuya sensor status (gate, garage) from Tuya IoT Cloud
@@ -330,9 +330,12 @@ letter-spacing 0.18 em, `--ink-light` colour).
 The kiosks have their own looks and do **not** use this palette: `kiosk.html`
 is a "bento" grid of solid pastel tiles (per-tile variables `--tile`, `--acc`,
 `--chip`, `--line`; text `--ink`/`--ink-2`/`--ink-3`; headings `.label`;
-Space Grotesk for numbers), `kiosk-ios27.html` is iOS-style glass. SVG colours
+Space Grotesk for numbers), `kiosk-ios27.html` is the same bento layout
+in iOS-style glass (a copy of `kiosk.html` with different CSS: translucent
+tinted `--tile`, `--gloss` highlight, `--edge` border, blur, system font, no web
+font) — a change to the markup or JS of one kiosk should be mirrored in the other. SVG colours
 in `kiosk.html` come from CSS classes (`.g-line`, `.g-area`, `.ring-fg`, …),
-not from `var()` in SVG attributes. `kiosk.html` also has a seasonal
+not from `var()` in SVG attributes. Both kiosks also have a seasonal
 winter motif: `updateClock()` adds `body.winter` in December–February
 (`isWinter()`; force with `?motiv=zima`, disable with `?motiv=nic`) — icy
 background, a snowy fir scene in the top bar (`#winter-scene`) and a few
