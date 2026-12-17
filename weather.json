@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-17T05:10:42.778092+00:00",
+  "updated": "2026-12-17T05:21:06.458795+00:00",
   "error": null,
   "current": {
-    "time": "2026-12-17T06:00",
+    "time": "2026-12-17T06:15",
     "interval": 900,
     "temperature_2m": 2.8,
     "weather_code": 51,
