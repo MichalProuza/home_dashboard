@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-17T09:00:43.668856+00:00",
-  "error": "Stažení meteostanice selhalo: HTTPSConnectionPool(host='www.meteo-pocasi.cz', port=443): Max retries exceeded with url: /maps/cz/jihomoravsky/1916-meteostanice-vranov/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.meteo-pocasi.cz', port=443) at 0x7f2efe0c7f10>, 'Connection to www.meteo-pocasi.cz timed out. (connect timeout=10)'))",
+  "error": "Stažení meteostanice selhalo: HTTPSConnectionPool(host='www.meteo-pocasi.cz', port=443): Max retries exceeded with url: /maps/cz/jihomoravsky/1916-meteostanice-vranov/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.meteo-pocasi.cz', port=443) at 0x7f8f4dac3c10>, 'Connection to www.meteo-pocasi.cz timed out. (connect timeout=10)'))",
   "station": "Vranov",
   "url": "https://www.meteo-pocasi.cz/maps/cz/jihomoravsky/1916-meteostanice-vranov/",
   "online": true,
