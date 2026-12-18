@@ -55,6 +55,7 @@ přes Access a repo lze přepnout na private.
 | `scripts/hd_common.py` | Společný modul fetch skriptů: výstupní adresář, atomický zápis (dočasný soubor + `os.replace`), v `HD_MODE=local` načtení konfigurace z `~/.config/home_dashboard/env` (jen s právy 600) a tokeny do adresáře `state`. Bez `HD_MODE` vše jako dřív (`data/` v repu). |
 | `scripts/local/run.py` | Runner: `daemon` (rozvrh), `once live\|all\|<zdroj>…`, `plan [--at ISO \| --day YYYY-MM-DD]`. Zámky proti souběhu (daemon i každý zdroj zvlášť), stav běhů v `state/status/`. |
 | `scripts/local/server.py` | HTTP server (jen stdlib, jen localhost): `GET /data/<x>.json`, `POST /refresh` (3min ochrana proti opakování), `GET /healthz`. |
+| `scripts/local/status.py` | Přehled v terminálu: všichni agenti `local.*` (i z jiných projektů), poslední a příští běh každého zdroje, konce logů. Jen čte. `--watch` = průběžná obnova. |
 | `deploy/macos/install.sh` / `uninstall.sh` | Instalace: venv, závislosti, plisty, `launchctl bootstrap`. Idempotentní. |
 | `deploy/macos/local.home-dashboard.*.plist` | Šablony launchd agentů (runner, server, cloudflared), `KeepAlive`, logy do `~/Library/Logs/home_dashboard/`. |
 | `deploy/macos/env.example` | Vzor konfigurace se secrets (náhrada GitHub Secrets). |
@@ -403,6 +404,9 @@ zůstanou), znovu spustit `bash deploy/macos/install.sh`.
 
 ## 7. Provoz a údržba
 
+- **Přehled všech běhů**: `python3 scripts/local/status.py` (průběžně:
+  `--watch`) — stav agentů `local.*` včetně jiných projektů na Macu, poslední
+  a příští běh každého zdroje, konce logů.
 - **Stav**: `curl -s http://127.0.0.1:8787/healthz`, logy
   `~/Library/Logs/home_dashboard/` (i v Console.app).
 - **Agenti**:
