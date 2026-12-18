@@ -1,39 +1,33 @@
 {
-  "updated": "2026-12-18T15:01:11.754021+00:00",
+  "updated": "2026-12-18T16:27:29.581906+00:00",
   "error": null,
   "plants": [
     {
       "id": "1551603",
       "name": "RD Prouzovi",
-      "today_kwh": 0.5,
-      "total_kwh": 18700.0,
+      "today_kwh": 0.0,
+      "total_kwh": 0.0,
       "current_w": 0.0,
       "devices": [
         {
           "sn": "TPJ5CMF0AZ",
           "name": "TPJ5CMF0AZ",
           "type": "mix",
-          "status": -1,
+          "status": 6,
           "solar_w": 0.0,
           "battery_pct": 25.0,
           "battery_w": 0.0,
-          "grid_w": 400.0,
+          "grid_w": 2310.0,
           "grid_direction": "import",
-          "load_w": 400.0,
+          "load_w": 2310.0,
           "today_kwh": 0.5,
           "total_kwh": 18698.8,
           "today_export_kwh": 0.0,
-          "today_import_kwh": 5.6
+          "today_import_kwh": 6.9
         },
         {
-          "sn": "",
-          "name": "",
-          "type": "boost",
-          "status": -1
-        },
-        {
-          "sn": "KWK1CE11DX_81",
-          "name": "CHNT_THREE",
+          "sn": "meter",
+          "name": "meter",
           "type": "other",
           "status": -1
         }
@@ -175,6 +169,10 @@
     },
     {
       "t": 1797606071,
+      "v": 25.0
+    },
+    {
+      "t": 1797611249,
       "v": 25.0
     }
   ]
