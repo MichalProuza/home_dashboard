@@ -28,7 +28,8 @@ home_dashboard/
 │   ├── publish_data.sh             # Publishes data/*.json to the "data" branch
 │   └── local/                      # Home server (prepared, NOT switched on — see HOMESERVER.md)
 │       ├── run.py                  # Runner: schedule copied from pickWorkflows(), per-source flock, `daemon` / `once` / `plan`
-│       └── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
+│       ├── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
+│       └── status.py               # Read-only terminal overview of everything launchd runs on the Mac: all `local.*` agents (other projects too) + per-source last/next run; `--watch`
 ├── data/                           # Seed/fallback only — live data is on the "data" branch
 │   ├── growatt.json
 │   ├── tuya.json
