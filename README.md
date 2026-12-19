@@ -43,8 +43,9 @@ GitHub Actions  ──►  scripts/fetch_*.py  ──►  data/<zdroj>.json
 - **Domácí server (čtení přepnuto, prosinec 2026).** Data sbírá domácí Mac
   (`scripts/local/`, `deploy/macos/`) a Pages Functions je čtou přes
   cloudflared tunnel chráněný Access service tokenem (`DATA_SOURCE=home`).
-  Sběr přes Actions a větev `data` zatím běží souběžně jako záloha; až se
-  vypnou, půjde repo přepnout na private. Zbývající kroky a rollback
+  Sběr přes Actions je od 19. 12. 2026 vypnutý a větev `data` se
+  neaktualizuje; po pár dnech sledování půjde repo přepnout na private.
+  Zbývající kroky a rollback
   (`DATA_SOURCE=github`) jsou v `HOMESERVER.md`.
 
 ## Frontendy

@@ -29,8 +29,10 @@ přesun sběru dat mimo Actions (domácí cron / VPS).
 runner + HTTP server + cloudflared tunnel za Access service tokenem — a Pages
 Functions je čtou odtamtud (`DATA_SOURCE=home`, odpovědi nesou
 `X-Data-Source: home`). Cesta přes GitHub popsaná v tomto dokumentu (Worker
-scheduler → Actions → větev `data`) zatím **běží souběžně** jako záloha
-a rollback (`DATA_SOURCE=github`); větev `data` je proto dál veřejná. Zbývající
+scheduler → Actions → větev `data`) je od 19. 12. 2026 **vypnutá** (cron
+Workeru smazaný, workflowy disabled) a zůstává jen pro rollback
+(`DATA_SOURCE=github` + znovu zapnout); větev `data` se neaktualizuje, ale je
+dál veřejná, dokud se nesmaže. Zbývající
 kroky přepnutí a rollback: **`HOMESERVER.md`**.
 
 ## Jak je to poskládané

@@ -246,12 +246,14 @@ Access service token `CF_ACCESS_CLIENT_ID/SECRET`, optional
 There `scripts/local/run.py` runs the same `fetch_*.py` with `HD_MODE=local`
 (config from `~/.config/home_dashboard/env`, chmod 600; JSON to
 `~/Library/Application Support/home_dashboard/data/`, rotating tokens to
-`…/state/`). The switch-over is only at step 1 of the `HOMESERVER.md`
-checklist: the Worker scheduler and the GitHub workflows **still run in
-parallel** and keep publishing to the public `data` branch, which now serves
-only as the fallback and for `*.github.io` — so the GitHub-based description
-in the rest of this file is still accurate for that parallel path. Unset
-`DATA_SOURCE` = `github` = rollback. Responses of
+`…/state/`). Steps 1–3 of the `HOMESERVER.md` checklist are done: the Worker
+scheduler's cron is deleted and all nine fetch workflows are **disabled** on
+GitHub (19 Dec 2026), so the `data` branch is frozen at that date — it is only
+a stale fallback (`DATA_FALLBACK=github`) and what `*.github.io` still reads.
+The GitHub-based description in the rest of this file (workflows, scheduler,
+`data` branch) is the dormant rollback path, not what produces today's data.
+Rollback: re-enable the workflows + the Worker cron and set
+`DATA_SOURCE=github`. Responses of
 `/api/data/*` carry `X-Data-Source: github|home|github-fallback`. The runner's
 schedule must be kept identical to `pickWorkflows()` (check with
 `run.py plan --day …`). Full procedure: `HOMESERVER.md`.
