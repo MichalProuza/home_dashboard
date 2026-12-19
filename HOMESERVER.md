@@ -422,7 +422,7 @@ zůstanou), znovu spustit `bash deploy/macos/install.sh`.
   `cd ~/src/home_dashboard && git pull && bash deploy/macos/install.sh`
   (aktualizuje závislosti a restartuje agenty).
 - **Upozornění** (`scripts/local/notify.py`): push zprávy přes ntfy nebo
-  Pushover — CO2 > 1500 ppm, předpověď mrazu, baterie FVE ≤ 15 %, zítřejší
+  Pushover — CO2 > 1500 ppm, hluk > 65 dB, předpověď mrazu, baterie FVE ≤ 15 %, zítřejší
   akce ZŠ (od 18:00); brána/garáž otevřená > N min (připomenutí, pak
   „zavřeno") je ve výchozím stavu vypnutá (`NOTIFY_GATE_MIN=15` ji zapne).
   Hlásí jen změnu stavu, s hysterezí; ze zastaralých dat mlčí; neurgentní zprávy drží v nočním klidu 22–7. Zapnutí: do `env` doplnit

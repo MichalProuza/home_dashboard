@@ -28,7 +28,7 @@ home_dashboard/
 │   ├── publish_data.sh             # Publishes data/*.json to the "data" branch
 │   └── local/                      # Home server (ACTIVE — the dashboard reads from it, see HOMESERVER.md)
 │       ├── run.py                  # Runner: schedule copied from pickWorkflows(), per-source flock, `daemon` / `once` / `plan`
-│       ├── notify.py               # Push alerts (ntfy / Pushover) from the local JSON: CO2, gate/garage open > N min (off by default), frost forecast, low FVE battery, school event tomorrow; state-change only + hysteresis, quiet hours; called by run.py after every slot; `test` / `check --dry-run` / `status`
+│       ├── notify.py               # Push alerts (ntfy / Pushover) from the local JSON: CO2, noise, gate/garage open > N min (off by default), frost forecast, low FVE battery, school event tomorrow; state-change only + hysteresis, quiet hours; called by run.py after every slot; `test` / `check --dry-run` / `status`
 │       ├── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
 │       └── status.py               # Read-only terminal overview of everything launchd runs on the Mac: all `local.*` agents (other projects too) + per-source last/next run; `--watch`
 ├── data/                           # Seed/fallback only — live data is on the "data" branch
