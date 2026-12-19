@@ -422,15 +422,15 @@ zůstanou), znovu spustit `bash deploy/macos/install.sh`.
   `cd ~/src/home_dashboard && git pull && bash deploy/macos/install.sh`
   (aktualizuje závislosti a restartuje agenty).
 - **Upozornění** (`scripts/local/notify.py`): push zprávy přes ntfy nebo
-  Pushover — brána/garáž otevřená > 15 min (připomenutí po 2 h, pak
-  „zavřeno"), CO2 > 1500 ppm, předpověď mrazu, baterie FVE ≤ 15 %, zítřejší
-  akce ZŠ (od 18:00). Hlásí jen změnu stavu, s hysterezí; ze zastaralých dat
-  mlčí; neurgentní zprávy drží v nočním klidu 22–7. Zapnutí: do `env` doplnit
+  Pushover — CO2 > 1500 ppm, předpověď mrazu, baterie FVE ≤ 15 %, zítřejší
+  akce ZŠ (od 18:00); brána/garáž otevřená > N min (připomenutí, pak
+  „zavřeno") je ve výchozím stavu vypnutá (`NOTIFY_GATE_MIN=15` ji zapne).
+  Hlásí jen změnu stavu, s hysterezí; ze zastaralých dat mlčí; neurgentní zprávy drží v nočním klidu 22–7. Zapnutí: do `env` doplnit
   `NTFY_TOPIC` (dlouhý náhodný název, v appce ntfy se k němu přihlásit),
   `notify.py test`, restart runneru. Prahy `NOTIFY_*` viz `env.example`.
-  Při zapnutých upozorněních runner navíc stahuje Tuya a Netatmo každých
-  30 min (nad rámec rozvrhu Workeru — `run.py plan` je nevypisuje). Stav:
-  `notify.py status`, zkouška pravidel bez odeslání `notify.py check --dry-run`
+  Při zapnutých upozorněních runner navíc stahuje Netatmo (s bránou i Tuya)
+  každých 30 min (nad rámec rozvrhu Workeru — `run.py plan` je nevypisuje).
+  Stav: `notify.py status`, zkouška pravidel bez odeslání `notify.py check --dry-run`
   (konfiguraci `env` si čte sám, `HD_MODE` netřeba).
 - **Nový datový zdroj**: kromě workflowu přidat do `SOURCES` (a rozvrhu)
   v `scripts/local/run.py`, závislosti do `deploy/macos/requirements.txt`

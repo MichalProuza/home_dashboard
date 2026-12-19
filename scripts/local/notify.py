@@ -7,7 +7,9 @@ JSON soubory, takže ho lze kdykoli spustit i ručně.
 
 Pravidla (prahy v ~/.config/home_dashboard/env, hodnota `off` pravidlo vypne):
   • brána / garáž otevřená déle než NOTIFY_GATE_MIN minut (tuya.json),
-    připomenutí po NOTIFY_GATE_REPEAT_MIN, po zavření zpráva „zavřeno",
+    připomenutí po NOTIFY_GATE_REPEAT_MIN, po zavření zpráva „zavřeno" —
+    VE VÝCHOZÍM STAVU VYPNUTO, zapíná se číslem, např. NOTIFY_GATE_MIN=15
+    (a pak NOTIFY_WATCH_SOURCES=tuya netatmo, aby se Tuya stahovala častěji),
   • CO2 nad NOTIFY_CO2_PPM (netatmo.json),
   • předpověď mrazu: minimum dnes/zítra ≤ NOTIFY_FROST_C (weather.json),
   • baterie FVE ≤ NOTIFY_BATTERY_PCT (growatt.json),
@@ -22,8 +24,8 @@ Kanály (stačí jeden, lze oba): ntfy (NTFY_TOPIC, volitelně NTFY_SERVER,
 NTFY_TOKEN) a Pushover (PUSHOVER_TOKEN + PUSHOVER_USER). Bez kanálu je modul
 vypnutý a runner se chová jako dřív.
 
-Aby bylo upozornění na bránu a CO2 včas, runner při zapnutých upozorněních
-stahuje NOTIFY_WATCH_SOURCES (výchozí tuya netatmo) navíc každých
+Aby bylo upozornění na CO2 včas, runner při zapnutých upozorněních
+stahuje NOTIFY_WATCH_SOURCES (výchozí netatmo) navíc každých
 NOTIFY_WATCH_EVERY_MIN minut (výchozí 30) — nad rámec rozvrhu pickWorkflows().
 
 Stav (co už bylo ohlášeno) je v HD_STATE_DIR/notify.json.
@@ -60,14 +62,14 @@ log = logging.getLogger("runner.notify")
 
 DEFAULTS = {
     "NTFY_SERVER": "https://ntfy.sh",
-    "NOTIFY_GATE_MIN": "15",
+    "NOTIFY_GATE_MIN": "off",
     "NOTIFY_GATE_REPEAT_MIN": "120",
     "NOTIFY_CO2_PPM": "1500",
     "NOTIFY_FROST_C": "0",
     "NOTIFY_BATTERY_PCT": "15",
     "NOTIFY_SCHOOL_HOUR": "18",
     "NOTIFY_QUIET": "22-7",
-    "NOTIFY_WATCH_SOURCES": "tuya netatmo",
+    "NOTIFY_WATCH_SOURCES": "netatmo",
     "NOTIFY_WATCH_EVERY_MIN": "30",
 }
 CO2_HYST = 200       # ppm pod prahem, než se upozornění „odjistí"
