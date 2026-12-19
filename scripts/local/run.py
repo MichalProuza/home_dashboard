@@ -9,6 +9,12 @@ Rozvrh je převzatý z pickWorkflows() ve workers/scheduler/index.js
   • v 5:00 navíc jídelníček a plán akcí ZŠ.
 Při změně rozvrhu uprav obě místa (kontrola: `run.py plan`).
 
+Navíc k tomuto rozvrhu: když jsou zapnutá upozornění (notify.py), daemon
+každých NOTIFY_WATCH_EVERY_MIN minut stahuje NOTIFY_WATCH_SOURCES (výchozí
+tuya + netatmo po 30 min) a po každém slotu vyhodnotí pravidla upozornění.
+`run.py plan` tyhle běhy schválně nevypisuje — ukazuje jen rozvrh shodný
+s Workerem.
+
 Každý skript běží jako samostatný proces s HD_MODE=local (konfigurace
 z ~/.config/home_dashboard/env, výstup do HD_DATA_DIR, tokeny do HD_STATE_DIR —
 viz scripts/hd_common.py). Skripty zapisují JSON atomicky (dočasný soubor +
@@ -54,6 +60,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 # Runner sám secrets nenačítá (HD_MODE=local dostanou až fetch skripty), jen
 # z hd_common bere lokální adresáře a atomický zápis.
 import hd_common  # noqa: E402
+import notify  # noqa: E402  (scripts/local/notify.py — upozornění)
 
 DATA_DIR = hd_common.local_data_dir()
 STATE_DIR = hd_common.local_state_dir()
@@ -246,6 +253,17 @@ def resolve_names(args: list) -> list:
 _stop = threading.Event()
 
 
+def slot_sources(slot: int) -> list:
+    """Rozvrh Workeru + zdroje, které chtějí častěji upozornění (notify.py)."""
+    when = datetime.fromtimestamp(slot * SLOT_S, timezone.utc)
+    try:
+        watch = [n for n in notify.watch_sources(when) if n in SOURCES]
+    except Exception:
+        log.exception("notify.watch_sources selhalo")
+        watch = []
+    return pick_sources(when) + watch
+
+
 def daemon():
     lock = try_lock("daemon")
     if lock is None:
@@ -261,7 +279,8 @@ def daemon():
              if (age := output_age_h(s)) is None or age > s.max_age_h]
     if stale:
         log.info("dohánění zastaralých zdrojů: %s", ", ".join(stale))
-    run_sources(stale + pick_sources(datetime.fromtimestamp(slot * SLOT_S, timezone.utc)))
+    run_sources(stale + slot_sources(slot))
+    notify.check()
     last_slot = slot
 
     while not _stop.is_set():
@@ -272,7 +291,9 @@ def daemon():
         slot = int(time.time() // SLOT_S)
         if slot != last_slot and not _stop.is_set():
             last_slot = slot
-            run_sources(pick_sources(datetime.fromtimestamp(slot * SLOT_S, timezone.utc)))
+            run_sources(slot_sources(slot))
+            # Každý slot, i když se nic nestahovalo (noční klid skončil, škola v 18:00…)
+            notify.check()
     log.info("daemon konec")
     return 0
 
@@ -323,6 +344,7 @@ def main():
     if args.cmd == "daemon":
         return daemon()
     results = run_sources(resolve_names(args.sources))
+    notify.check()
     return 0 if all(rc in (0, EXIT_TRANSIENT) for rc in results.values()) else 1
 
 
