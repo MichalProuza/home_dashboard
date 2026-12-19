@@ -28,7 +28,7 @@ home_dashboard/
 │   ├── publish_data.sh             # Publishes data/*.json to the "data" branch
 │   └── local/                      # Home server (ACTIVE — the dashboard reads from it, see HOMESERVER.md)
 │       ├── run.py                  # Runner: schedule copied from pickWorkflows(), per-source flock, `daemon` / `once` / `plan`
-│       ├── notify.py               # Push alerts (ntfy / Pushover) from the local JSON: gate/garage open > N min, CO2, frost forecast, low FVE battery, school event tomorrow; state-change only + hysteresis, quiet hours; called by run.py after every slot; `test` / `check --dry-run` / `status`
+│       ├── notify.py               # Push alerts (ntfy / Pushover) from the local JSON: CO2, noise, gate/garage open > N min (off by default), frost forecast, low FVE battery, school event tomorrow; state-change only + hysteresis, quiet hours; called by run.py after every slot; `test` / `check --dry-run` / `status`
 │       ├── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
 │       └── status.py               # Read-only terminal overview of everything launchd runs on the Mac: all `local.*` agents (other projects too) + per-source last/next run; `--watch`
 ├── data/                           # Seed/fallback only — live data is on the "data" branch
@@ -260,7 +260,7 @@ schedule must be kept identical to `pickWorkflows()` (check with
 `run.py plan --day …`). Full procedure: `HOMESERVER.md`.
 Push alerts (`scripts/local/notify.py`) exist only on the home server: off
 unless `NTFY_TOPIC` or `PUSHOVER_TOKEN`+`PUSHOVER_USER` is set in `env`; when
-on, the runner additionally fetches `NOTIFY_WATCH_SOURCES` (tuya netatmo)
+on, the runner additionally fetches `NOTIFY_WATCH_SOURCES` (netatmo)
 every 30 min on top of the Worker schedule (not shown by `run.py plan`).
 
 ---
