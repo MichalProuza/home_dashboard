@@ -40,11 +40,12 @@ GitHub Actions  ──►  scripts/fetch_*.py  ──►  data/<zdroj>.json
   z `raw.githubusercontent.com` a tlačítko jen znovu načte data.
 - Repozitář i větev `data` jsou veřejné, takže publikovaný JSON (včetně názvů
   úkolů a událostí kalendáře) je veřejně čitelný. Důvody jsou v `CLOUDFLARE.md`.
-- **Domácí server (připraveno, nepřepnuto).** V `HOMESERVER.md` je varianta,
-  kdy data sbírá domácí Mac (`scripts/local/`, `deploy/macos/`) a Pages
-  Functions je čtou přes cloudflared tunnel chráněný Access service tokenem
-  (`DATA_SOURCE=home`). Pak by Actions ani větev `data` nebyly potřeba a repo
-  by šlo přepnout na private. Výchozí `DATA_SOURCE=github` = dnešní stav.
+- **Domácí server (čtení přepnuto, prosinec 2026).** Data sbírá domácí Mac
+  (`scripts/local/`, `deploy/macos/`) a Pages Functions je čtou přes
+  cloudflared tunnel chráněný Access service tokenem (`DATA_SOURCE=home`).
+  Sběr přes Actions a větev `data` zatím běží souběžně jako záloha; až se
+  vypnou, půjde repo přepnout na private. Zbývající kroky a rollback
+  (`DATA_SOURCE=github`) jsou v `HOMESERVER.md`.
 
 ## Frontendy
 
@@ -100,7 +101,7 @@ Počasí a oba školní zdroje žádné přihlašovací údaje nepotřebují.
 | Pages projekt a Worker plánovače | `GH_ACTIONS_TOKEN` | Actions: Read and write |
 
 Oba tokeny jsou fine-grained, omezené na tento repozitář, a mají expiraci.
-Pro přepnutí na domácí server přibudou v Pages `DATA_SOURCE`, `HOME_ORIGIN`,
+Pro čtení z domácího serveru jsou v Pages navíc `DATA_SOURCE`, `HOME_ORIGIN`,
 `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` (a volitelně `DATA_FALLBACK`),
 viz `HOMESERVER.md`.
 Postup nasazení, Cloudflare Access a údržba jsou v `CLOUDFLARE.md`. Worker
