@@ -25,11 +25,13 @@ zůstává veřejně čitelná** přes `raw.githubusercontent.com`. Bráno jako 
 riziko (neinzerovaná URL). Plné soukromí dat by vyžadovalo private repo +
 přesun sběru dat mimo Actions (domácí cron / VPS).
 
-**Připraveno, nepřepnuto:** sběr dat na domácím Macu (MacBook Air M1) —
-runner + HTTP server + cloudflared tunnel za Access service tokenem; Pages
-Functions mají přepínač `DATA_SOURCE=github|home` (výchozí `github` = stav
-popsaný v tomto dokumentu). Postup, checklist přepnutí a rollback:
-**`HOMESERVER.md`**.
+**Čtení přepnuto na domácí Mac (prosinec 2026):** data sbírá MacBook Air M1 —
+runner + HTTP server + cloudflared tunnel za Access service tokenem — a Pages
+Functions je čtou odtamtud (`DATA_SOURCE=home`, odpovědi nesou
+`X-Data-Source: home`). Cesta přes GitHub popsaná v tomto dokumentu (Worker
+scheduler → Actions → větev `data`) zatím **běží souběžně** jako záloha
+a rollback (`DATA_SOURCE=github`); větev `data` je proto dál veřejná. Zbývající
+kroky přepnutí a rollback: **`HOMESERVER.md`**.
 
 ## Jak je to poskládané
 

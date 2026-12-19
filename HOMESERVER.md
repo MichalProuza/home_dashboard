@@ -1,9 +1,10 @@
 # Domácí server (Mac) — sběr dat mimo GitHub Actions
 
-> **Stav: připraveno, NEPŘEPNUTO.** Produkce běží dál přes Worker scheduler →
-> GitHub Actions → větev `data` → Pages Function. Kód domácího serveru je
-> v repu, ale nic ho nepoužívá, dokud se v Cloudflare Pages nenastaví
-> `DATA_SOURCE=home` (postup níže, [checklist přepnutí](#5-checklist-přepnutí)).
+> **Stav (prosinec 2026): ČTENÍ PŘEPNUTO NA MAC.** V Cloudflare Pages je
+> `DATA_SOURCE=home` a `/api/data/*` vrací `X-Data-Source: home` — hotový je
+> krok 1 [checklistu přepnutí](#5-checklist-přepnutí). Kroky 2 a další zatím
+> **ne**: Worker scheduler i workflowy na GitHubu běží souběžně dál a plní
+> veřejnou větev `data`, která teď slouží jen jako záloha.
 
 ## Proč
 
@@ -323,6 +324,8 @@ dát **stejné** `*_TOKEN_KEY` jako v GitHub Secrets a spustit
 vygeneruj nové seedy a klíče.
 
 ## 5. Checklist přepnutí
+
+Stav k prosinci 2026: **krok 1 hotový**, kroky 2–9 zbývají.
 
 Předpoklad: Mac běží souběžně aspoň pár dní, `/healthz` je `ok: true`, tunel
 s Access je ověřený (krok 3) a v Pages jsou `HOME_ORIGIN`

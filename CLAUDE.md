@@ -26,7 +26,7 @@ home_dashboard/
 │   ├── fetch_mstodo.py             # Microsoft To Do tasks (rotating token) — server-side so the kiosk can show them
 │   ├── hd_common.py                # Shared: DATA_DIR/STATE_DIR, atomic write_json/write_bytes; HD_MODE=local loads ~/.config/home_dashboard/env (home server)
 │   ├── publish_data.sh             # Publishes data/*.json to the "data" branch
-│   └── local/                      # Home server (prepared, NOT switched on — see HOMESERVER.md)
+│   └── local/                      # Home server (ACTIVE — the dashboard reads from it, see HOMESERVER.md)
 │       ├── run.py                  # Runner: schedule copied from pickWorkflows(), per-source flock, `daemon` / `once` / `plan`
 │       ├── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
 │       └── status.py               # Read-only terminal overview of everything launchd runs on the Mac: all `local.*` agents (other projects too) + per-source last/next run; `--watch`
@@ -237,15 +237,21 @@ GitHub Pages (main) serves index.html
 No server-side rendering; no API gateway. All dynamic data either comes from
 the pre-built JSON files or is fetched client-side.
 
-**Home server variant (prepared, not active).** With `DATA_SOURCE=home` set in
-Cloudflare Pages, the Pages Functions read `<HOME_ORIGIN>/data/<x>.json` and
+**Home server (active since December 2026 — production reads from it).**
+`DATA_SOURCE=home` is set in Cloudflare Pages (verify: `/api/data/*` responds
+with `X-Data-Source: home`), so the Pages Functions read `<HOME_ORIGIN>/data/<x>.json` and
 POST `<HOME_ORIGIN>/refresh` on a home Mac (cloudflared tunnel, Cloudflare
 Access service token `CF_ACCESS_CLIENT_ID/SECRET`, optional
 `DATA_FALLBACK=github`) instead of the `data` branch / `workflow_dispatch`.
 There `scripts/local/run.py` runs the same `fetch_*.py` with `HD_MODE=local`
 (config from `~/.config/home_dashboard/env`, chmod 600; JSON to
 `~/Library/Application Support/home_dashboard/data/`, rotating tokens to
-`…/state/`). Unset `DATA_SOURCE` = `github` = today's behaviour. Responses of
+`…/state/`). The switch-over is only at step 1 of the `HOMESERVER.md`
+checklist: the Worker scheduler and the GitHub workflows **still run in
+parallel** and keep publishing to the public `data` branch, which now serves
+only as the fallback and for `*.github.io` — so the GitHub-based description
+in the rest of this file is still accurate for that parallel path. Unset
+`DATA_SOURCE` = `github` = rollback. Responses of
 `/api/data/*` carry `X-Data-Source: github|home|github-fallback`. The runner's
 schedule must be kept identical to `pickWorkflows()` (check with
 `run.py plan --day …`). Full procedure: `HOMESERVER.md`.
