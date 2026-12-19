@@ -2,9 +2,10 @@
 
 > **Stav (prosinec 2026): ČTENÍ PŘEPNUTO NA MAC.** V Cloudflare Pages je
 > `DATA_SOURCE=home` a `/api/data/*` vrací `X-Data-Source: home` — hotový je
-> krok 1 [checklistu přepnutí](#5-checklist-přepnutí). Kroky 2 a další zatím
-> **ne**: Worker scheduler i workflowy na GitHubu běží souběžně dál a plní
-> veřejnou větev `data`, která teď slouží jen jako záloha.
+> kroky 1–3 [checklistu přepnutí](#5-checklist-přepnutí): cron Workeru
+> scheduleru je smazaný a všech 9 fetch workflowů na GitHubu je vypnutých
+> (19. 12. 2026). Větev `data` se od té doby neaktualizuje; zbývají kroky 4–9
+> (sledování, vypnutí fallbacku, private repo, smazání větve, rotace tokenů).
 
 ## Proč
 
@@ -325,7 +326,7 @@ vygeneruj nové seedy a klíče.
 
 ## 5. Checklist přepnutí
 
-Stav k prosinci 2026: **krok 1 hotový**, kroky 2–9 zbývají.
+Stav k 19. 12. 2026: **kroky 1–3 hotové**, kroky 4–9 zbývají.
 
 Předpoklad: Mac běží souběžně aspoň pár dní, `/healthz` je `ok: true`, tunel
 s Access je ověřený (krok 3) a v Pages jsou `HOME_ORIGIN`
@@ -343,7 +344,7 @@ s Access je ověřený (krok 3) a v Pages jsou `HOME_ORIGIN`
    nech, kvůli rollbacku).
    - Ověř: na GitHubu v Actions nepřibývají běhy `workflow_dispatch`.
 3. **Vypnout workflowy na GitHubu** (záložní `schedule` crony) — Actions →
-   každý z 8 workflowů → `…` → **Disable workflow**. Bez změny kódu, vratné
+   každý z 9 fetch workflowů (ne `pages-build-deployment`) → `…` → **Disable workflow**. Bez změny kódu, vratné
    jedním klikem.
    - Ověř: žádné nové běhy, větev `data` přestane přibývat commity.
 4. **Den–dva sledovat** — dashboard i kiosk, `runner.log`, `/healthz`, ranní
