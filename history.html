@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historie · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0a0a0a;
+      --ink-mid: #3a3a3a;
+      --ink-light: #888;
+      --ink-faint: #ccc;
+      --paper: #f5f2ec;
+      --paper-dark: #e8e4db;
+      --rule: #d0ccc3;
+    }
+
+    html, body {
+      width: 100%; min-height: 100vh;
+      background: var(--paper); color: var(--ink);
+      font-family: 'Spectral', Georgia, serif; font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { max-width: 480px; margin: 0 auto; padding: 28px 24px 40px; }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 18px; border-bottom: 1.5px solid var(--ink);
+    }
+    .title { font-size: 1.6rem; font-weight: 300; }
+    .back-link, .mono {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em;
+    }
+    .back-link { color: var(--ink-light); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .back-link:hover { color: var(--ink-mid); }
+
+    section { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    section:last-of-type { border-bottom: none; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--ink-light); margin-bottom: 12px;
+    }
+
+    .range { display: flex; gap: 6px; margin-top: 16px; }
+    .range button {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em;
+      padding: 5px 10px; background: none; color: var(--ink-light);
+      border: 1px solid var(--rule); border-radius: 2px; cursor: pointer;
+    }
+    .range button.on { color: var(--ink); border-color: var(--ink); }
+
+    .big { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+    .big-val { font-size: 2rem; font-weight: 300; line-height: 1; }
+    .big-unit { font-size: 0.95rem; color: var(--ink-mid); }
+    .big-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--ink-light); letter-spacing: 0.05em; }
+
+    svg.chart { width: 100%; display: block; overflow: visible; }
+    .chart text { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: var(--ink-light); }
+    .chart .grid { stroke: var(--rule); stroke-width: 0.5; }
+    .chart .bar { fill: var(--ink-mid); }
+    .chart .bar-prev { fill: var(--ink-faint); }
+    .chart .band { fill: var(--paper-dark); }
+    .chart .line { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+    .chart .line-prev { fill: none; stroke: var(--ink-light); stroke-width: 1; stroke-dasharray: 3 2; }
+    .chart .zero { stroke: var(--ink-light); stroke-width: 0.6; }
+
+    .legend { display: flex; gap: 14px; margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--ink-light); }
+    .legend i { display: inline-block; width: 10px; height: 8px; margin-right: 5px; vertical-align: 0; }
+    .legend .l-cur { background: var(--ink-mid); }
+    .legend .l-prev { background: var(--ink-faint); }
+    .legend .l-band { background: var(--paper-dark); border: 1px solid var(--rule); }
+    .legend .l-dash { height: 0; border-top: 1px dashed var(--ink-light); vertical-align: 3px; }
+
+    table.months { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+    .months td, .months th { padding: 4px 0; text-align: right; border-bottom: 1px solid var(--paper-dark); }
+    .months th { font-weight: 400; color: var(--ink-light); font-size: 0.6rem; letter-spacing: 0.1em; }
+    .months td:first-child, .months th:first-child { text-align: left; }
+    .months .part { color: var(--ink-light); }
+
+    .notice { font-style: italic; font-size: 0.9rem; color: var(--ink-light); }
+    .stale { color: #b33; }
+    .foot { margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--ink-faint); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="title">Historie</div>
+    <a href="index.html" class="back-link">← zpět na dashboard</a>
+  </header>
+
+  <div class="range" id="range">
+    <button data-days="30">30 dní</button>
+    <button data-days="90" class="on">90 dní</button>
+    <button data-days="365">rok</button>
+    <button data-days="0">vše</button>
+  </div>
+
+  <div id="content"><section><div class="notice">načítám…</div></section></div>
+  <div class="foot" id="foot"></div>
+
+<script>
+// Denní souhrny z domácího serveru (scripts/local/history.py → history.json).
+// Data jsou jen na domácím serveru; na *.github.io stránka nic neukáže.
+const DATA_BASE = location.hostname.endsWith('github.io')
+  ? 'https://raw.githubusercontent.com/MichalProuza/home_dashboard/data/'
+  : '/api/data/';
+const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+const MONTHS = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const fmt = (v, d = 0) => v == null ? '–' : v.toLocaleString('cs-CZ', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+async function fetchJson(url) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(url, {cache: 'no-store', signal: ctl.signal});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+async function loadHistory() {
+  try {
+    return await fetchJson(`${DATA_BASE}history.json?t=${Date.now()}`);
+  } catch (e) {
+    if (!IS_LOCAL) throw e;
+    return fetchJson(`./data/history.json?t=${Date.now()}`);
+  }
+}
+
+// ── Výběr řad (názvy modulů / SN se liší, proto podle vzoru) ──
+function pick(series, re, filter) {
+  const k = Object.keys(series).find(k => re.test(k) && (!filter || filter(k)));
+  return k ? series[k] : null;
+}
+function netatmoModules(series) {
+  // Vnitřní stanice = modul s CO2; venkovní = s teplotou, ale bez CO2
+  const mods = new Set(Object.keys(series).filter(k => k.startsWith('netatmo:')).map(k => k.split(':')[1]));
+  const indoor = [...mods].find(m => series[`netatmo:${m}:CO2`]);
+  const outdoor = [...mods].find(m => m !== indoor && series[`netatmo:${m}:Temperature`]);
+  return {indoor, outdoor};
+}
+
+// ── Grafy (SVG) ──
+const W = 432, H = 120, PAD_L = 28, PAD_B = 16;
+
+// Krok mřížky 1/2/2,5/5·10^n tak, aby vyšly nejvýš 4 dílky
+function niceStep(span) {
+  const raw = (span || 1) / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= raw);
+}
+function axis(lo, hi, unit) {
+  const step = niceStep(hi - lo);
+  lo = Math.floor(lo / step + 1e-9) * step;
+  hi = Math.ceil(hi / step - 1e-9) * step;
+  if (hi === lo) hi = lo + step;
+  const y = v => H - PAD_B - (v - lo) / (hi - lo) * (H - PAD_B - 6);
+  const dec = step < 1 ? 1 : 0;
+  let s = '';
+  for (let v = lo; v <= hi + step / 2; v += step) {
+    s += `<line class="grid" x1="${PAD_L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/>`;
+    s += `<text x="${PAD_L - 4}" y="${y(v) + 3}" text-anchor="end">${fmt(v, dec)}</text>`;
+  }
+  if (lo < 0 && hi > 0) s += `<line class="zero" x1="${PAD_L}" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>`;
+  return {y, s: s + `<text x="${PAD_L - 4}" y="0" text-anchor="end">${esc(unit)}</text>`};
+}
+function xLabels(days, x) {
+  // Popisky: první den měsíce (při krátkém rozsahu každý 7. den)
+  let s = '', last = -99;
+  const short = days.length <= 45;
+  days.forEach((d, i) => {
+    const day = +d.slice(8), mon = +d.slice(5, 7) - 1;
+    const show = short ? (i % 7 === 0) : day === 1;
+    if (show && x(i) - last > 26) {
+      s += `<text x="${x(i)}" y="${H - 3}" text-anchor="middle">${short ? `${day}.${mon + 1}.` : MONTHS[mon]}</text>`;
+      last = x(i);
+    }
+  });
+  return s;
+}
+
+function dailyBars(days, vals, unit) {
+  const {y, s} = axis(0, Math.max(0, ...vals.filter(v => v != null)), unit);
+  const step = (W - PAD_L) / days.length, bw = Math.max(1, step * 0.75);
+  const x = i => PAD_L + step * i + step / 2;
+  let bars = '';
+  vals.forEach((v, i) => { if (v != null) bars += `<rect class="bar" x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}"><title>${days[i]}: ${fmt(v, 1)} ${unit}</title></rect>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${s}${bars}${xLabels(days, x)}</svg>`;
+}
+
+function linePath(vals, x, y) {
+  let p = '', pen = false;
+  vals.forEach((v, i) => {
+    if (v == null) { pen = false; return; }
+    p += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    pen = true;
+  });
+  return p;
+}
+
+// Pásmo min–max + čára průměru; volitelně loňský průměr čárkovaně
+function bandChart(days, s, unit, prevAvg) {
+  const all = [...s.min, ...s.max, ...(prevAvg || [])].filter(v => v != null);
+  if (!all.length) return '';
+  const {y, s: ax} = axis(Math.min(...all), Math.max(...all), unit);
+  const x = i => PAD_L + (W - PAD_L) * (days.length > 1 ? i / (days.length - 1) : 0.5);
+  // Pásmo po souvislých úsecích (mezery v datech nespojovat)
+  let band = '', seg = [];
+  const flush = () => {
+    if (seg.length > 1) {
+      const top = seg.map(i => `${x(i).toFixed(1)},${y(s.max[i]).toFixed(1)}`);
+      const bot = seg.slice().reverse().map(i => `${x(i).toFixed(1)},${y(s.min[i]).toFixed(1)}`);
+      band += `<polygon class="band" points="${top.concat(bot).join(' ')}"/>`;
+    }
+    seg = [];
+  };
+  days.forEach((_, i) => { if (s.min[i] != null && s.max[i] != null) seg.push(i); else flush(); });
+  flush();
+  const prev = prevAvg ? `<path class="line-prev" d="${linePath(prevAvg, x, y)}"/>` : '';
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${ax}${band}${prev}<path class="line" d="${linePath(s.avg, x, y)}"/>${xLabels(days, x)}</svg>`;
+}
+
+// Měsíční součty čítače: tento rok vs. loni (posledních 12 měsíců)
+function monthly(days, vals) {
+  const m = {};
+  days.forEach((d, i) => {
+    if (vals[i] == null) return;
+    const k = d.slice(0, 7);
+    (m[k] = m[k] || {sum: 0, n: 0}).sum += vals[i];
+    m[k].n++;
+  });
+  return m;
+}
+function monthKeys(n) {
+  const out = [], d = new Date();
+  d.setDate(1);
+  for (let i = n - 1; i >= 0; i--) {
+    const t = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    out.push(`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`);
+  }
+  return out;
+}
+const prevYearKey = k => `${+k.slice(0, 4) - 1}${k.slice(4)}`;
+const daysIn = k => new Date(+k.slice(0, 4), +k.slice(5, 7), 0).getDate();
+
+function monthBars(m, unit) {
+  const keys = monthKeys(12);
+  const vals = keys.map(k => m[k] ? m[k].sum : null), prev = keys.map(k => m[prevYearKey(k)] ? m[prevYearKey(k)].sum : null);
+  const {y, s} = axis(0, Math.max(0, ...vals.concat(prev).filter(v => v != null)), unit);
+  const step = (W - PAD_L) / keys.length, bw = step * 0.36;
+  const x = i => PAD_L + step * i + step / 2;
+  let bars = '';
+  keys.forEach((k, i) => {
+    if (prev[i] != null) bars += `<rect class="bar-prev" x="${x(i) - bw}" y="${y(prev[i])}" width="${bw}" height="${y(0) - y(prev[i])}"><title>${prevYearKey(k)}: ${fmt(prev[i])} ${unit}</title></rect>`;
+    if (vals[i] != null) bars += `<rect class="bar" x="${x(i)}" y="${y(vals[i])}" width="${bw}" height="${y(0) - y(vals[i])}"><title>${k}: ${fmt(vals[i])} ${unit}</title></rect>`;
+    bars += `<text x="${x(i)}" y="${H - 3}" text-anchor="middle">${MONTHS[+k.slice(5, 7) - 1]}</text>`;
+  });
+  const hasPrev = prev.some(v => v != null);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${s}${bars}</svg>
+    <div class="legend"><span><i class="l-cur"></i>posledních 12 měsíců</span>${hasPrev ? '<span><i class="l-prev"></i>o rok dřív</span>' : ''}</div>`;
+}
+
+function monthTable(cols) {
+  // cols: [{label, m}] — měsíční součty; neúplné měsíce šedě s počtem dní
+  const keys = monthKeys(12).filter(k => cols.some(c => c.m[k])).reverse();
+  if (!keys.length) return '';
+  let h = `<table class="months"><tr><th>měsíc</th>${cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr>`;
+  for (const k of keys) {
+    h += `<tr><td>${MONTHS[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}</td>`;
+    for (const c of cols) {
+      const e = c.m[k];
+      const part = e && e.n < daysIn(k);
+      h += `<td${part ? ' class="part" title="data jen za ' + e.n + ' dní"' : ''}>${e ? fmt(e.sum) + (part ? '*' : '') : '–'}</td>`;
+    }
+    h += '</tr>';
+  }
+  return h + '</table><div class="legend">* neúplný měsíc (data jen za část dní)</div>';
+}
+
+// ── Stránka ──
+let DATA = null, RANGE = 90;
+
+function slice(days) {
+  const n = RANGE ? Math.min(RANGE, DATA.days.length) : DATA.days.length;
+  const from = DATA.days.length - n;
+  return {
+    days: DATA.days.slice(from),
+    cut: arr => arr ? arr.slice(from) : null,
+    // Stejné dny o rok dřív (posun o 365 dní v souvislém poli dnů)
+    prev: arr => arr ? DATA.days.slice(from).map((_, i) => from + i - 365 >= 0 ? arr[from + i - 365] : null) : null,
+  };
+}
+const cutG = (r, s) => s && {min: r.cut(s.min), max: r.cut(s.max), avg: r.cut(s.avg)};
+const anyVal = a => a && a.some(v => v != null);
+
+function render() {
+  const S = DATA.series, r = slice();
+  const {indoor, outdoor} = netatmoModules(S);
+  let html = '';
+
+  // FVE
+  const pv = pick(S, /^growatt:[^:]+:today_kwh$/), imp = pick(S, /^growatt:[^:]+:today_import_kwh$/),
+        exp = pick(S, /^growatt:[^:]+:today_export_kwh$/);
+  if (pv) {
+    const mPv = monthly(DATA.days, pv.v);
+    const year = String(new Date().getFullYear());
+    const ytd = Object.keys(mPv).filter(k => k.startsWith(year)).reduce((a, k) => a + mPv[k].sum, 0);
+    const range = r.cut(pv.v).filter(v => v != null);
+    const sum = range.reduce((a, v) => a + v, 0);
+    html += `<section><div class="section-label">Výroba FVE</div>
+      <div class="big"><span><span class="big-val">${fmt(sum)}</span> <span class="big-unit">kWh</span></span>
+        <span class="big-sub">za zvolené období (${range.length} dní)<br>od 1. 1. ${year}: ${fmt(ytd)} kWh</span></div>
+      ${dailyBars(r.days, r.cut(pv.v), 'kWh')}</section>`;
+    html += `<section><div class="section-label">FVE po měsících</div>${monthBars(mPv, 'kWh')}
+      ${monthTable([{label: 'výroba', m: mPv}].concat(imp ? [{label: 'ze sítě', m: monthly(DATA.days, imp.v)}] : [],
+                                                         exp ? [{label: 'do sítě', m: monthly(DATA.days, exp.v)}] : []))}</section>`;
+  }
+
+  // Teplota venku (Netatmo, jinak meteostanice)
+  const tOut = (outdoor && S[`netatmo:${outdoor}:Temperature`]) || S['meteostanice::temperature'];
+  if (tOut) {
+    const prev = r.prev(tOut.avg);
+    html += `<section><div class="section-label">Teplota venku · denní min–max</div>
+      ${bandChart(r.days, cutG(r, tOut), '°C', anyVal(prev) ? prev : null)}
+      <div class="legend"><span><i class="l-band"></i>min–max</span><span><i class="l-cur" style="height:2px;vertical-align:3px"></i>průměr</span>${anyVal(prev) ? '<span><i class="l-dash"></i>průměr o rok dřív</span>' : ''}</div></section>`;
+  }
+
+  // Srážky
+  const rain = (pick(S, /^netatmo:[^:]+:sum_rain_24$/)) || S['meteostanice::precipitation'];
+  if (rain) {
+    const mRain = monthly(DATA.days, rain.v);
+    const range = r.cut(rain.v).filter(v => v != null);
+    html += `<section><div class="section-label">Srážky</div>
+      <div class="big"><span><span class="big-val">${fmt(range.reduce((a, v) => a + v, 0))}</span> <span class="big-unit">mm</span></span>
+        <span class="big-sub">za zvolené období</span></div>
+      ${dailyBars(r.days, r.cut(rain.v), 'mm')}
+      <div style="margin-top:14px">${monthBars(mRain, 'mm')}</div></section>`;
+  }
+
+  // Doma
+  if (indoor) {
+    const t = S[`netatmo:${indoor}:Temperature`], co2 = S[`netatmo:${indoor}:CO2`], noise = S[`netatmo:${indoor}:Noise`];
+    if (t) html += `<section><div class="section-label">Teplota doma</div>${bandChart(r.days, cutG(r, t), '°C')}</section>`;
+    if (co2) html += `<section><div class="section-label">CO₂ doma · denní min–max</div>${bandChart(r.days, cutG(r, co2), 'ppm')}</section>`;
+    if (noise) html += `<section><div class="section-label">Hluk doma · denní min–max</div>${bandChart(r.days, cutG(r, noise), 'dB')}</section>`;
+  }
+
+  // Baterie FVE
+  const bat = pick(S, /^growatt:[^:]+:battery_pct$/);
+  if (bat) html += `<section><div class="section-label">Baterie FVE · denní min–max</div>${bandChart(r.days, cutG(r, bat), '%')}</section>`;
+
+  document.getElementById('content').innerHTML = html || '<section><div class="notice">Historie zatím neobsahuje žádná data.</div></section>';
+}
+
+async function init() {
+  try {
+    DATA = await loadHistory();
+    if (!DATA || !Array.isArray(DATA.days) || !DATA.series) throw new Error('neplatný formát');
+  } catch (e) {
+    document.getElementById('content').innerHTML =
+      `<section><div class="notice">Historii se nepodařilo načíst (${esc(e.message)}). Data ukládá jen domácí server — viz HOMESERVER.md.</div></section>`;
+    return;
+  }
+  const upd = new Date(DATA.updated);
+  const age = (Date.now() - upd) / 3600000;
+  document.getElementById('foot').innerHTML =
+    `${age > 3 ? '<span class="stale">⚠ </span>' : ''}přepočteno ${esc(upd.toLocaleString('cs-CZ'))} · data od ${esc(DATA.days[0] || '–')}`;
+  render();
+}
+
+document.getElementById('range').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !DATA) return;
+  RANGE = +b.dataset.days;
+  document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+init();
+</script>
+</body>
+</html>

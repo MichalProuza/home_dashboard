@@ -15,6 +15,9 @@ tuya + netatmo po 30 min) a po každém slotu vyhodnotí pravidla upozornění.
 `run.py plan` tyhle běhy schválně nevypisuje — ukazuje jen rozvrh shodný
 s Workerem.
 
+Po každé dávce runner uloží úspěšně stažené zdroje do dlouhodobé historie
+(history.py: SQLite + denní souhrny v history.json).
+
 Každý skript běží jako samostatný proces s HD_MODE=local (konfigurace
 z ~/.config/home_dashboard/env, výstup do HD_DATA_DIR, tokeny do HD_STATE_DIR —
 viz scripts/hd_common.py). Skripty zapisují JSON atomicky (dočasný soubor +
@@ -61,6 +64,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 # z hd_common bere lokální adresáře a atomický zápis.
 import hd_common  # noqa: E402
 import notify  # noqa: E402  (scripts/local/notify.py — upozornění)
+import history  # noqa: E402  (scripts/local/history.py — dlouhodobá historie)
 
 DATA_DIR = hd_common.local_data_dir()
 STATE_DIR = hd_common.local_state_dir()
@@ -229,6 +233,8 @@ def run_sources(names: list) -> dict:
     with ThreadPoolExecutor(max_workers=len(names)) as pool:
         results = dict(zip(names, pool.map(run_source, names)))
     failed = [n for n, rc in results.items() if rc not in (0, EXIT_TRANSIENT)]
+    # Úspěšně stažené zdroje do SQLite + přepočet history.json
+    history.update([n for n, rc in results.items() if rc == 0])
     log.info("hotovo %d/%d%s", len(names) - len(failed), len(names),
              f", chyby: {', '.join(failed)}" if failed else "")
     return results

@@ -53,6 +53,7 @@ GitHub Actions  ──►  scripts/fetch_*.py  ──►  data/<zdroj>.json
 | Soubor | K čemu |
 |--------|--------|
 | `index.html` | Hlavní dashboard pro telefon a počítač. Počasí bere přímo z Open-Meteo (`weather.json` je záloha), Microsoft To Do přes přihlášení v prohlížeči (OAuth2 + PKCE). |
+| `history.html` | Dlouhodobá historie z domácího serveru (`history.json`): výroba FVE po dnech a měsících se srovnáním s loňskem, teploty, srážky, CO₂, hluk, baterie. |
 | `tasks.html` | Správa místních úkolů uložených v `localStorage` prohlížeče; zobrazuje je jen `index.html`. |
 | `kiosk.html` | Nástěnný iPad Air 1 (Safari 12). Všechna data jen z JSON ve větvi `data`, barevné „bento“ dlaždice, noční ztmavení 22–6 h. |
 | `kiosk-ios27.html` | Stejná data a logika jako `kiosk.html`, vzhled podle novějšího iOS, stále kompatibilní se Safari 12. |
