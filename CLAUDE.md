@@ -12,6 +12,7 @@ GitHub Actions.
 home_dashboard/
 ├── index.html                      # Entire frontend: HTML + CSS + JS in one file
 ├── tasks.html                      # Task manager page (localStorage `dashboard_tasks`)
+├── history.html                    # Long-term history page (linked from the Growatt section of index.html): daily FVE production + monthly table (vs. a year earlier), outdoor/indoor temperature, rain, CO2, noise, battery; reads `history.json` (home server only — not on the data branch)
 ├── kiosk.html                      # Simplified kiosk view for old browsers (Safari 12 / iPad Air 1): ES2017-safe JS, data-branch JSON only (incl. Microsoft To Do via server-side fetch), no localStorage Tasks, built-in night dimming; "bento" look — solid pastel rounded tiles (`.tile` + `.t-weather`/`.t-home`/`.t-solar`/… set `--tile`/`--acc`/`--chip`/`--line`), Space Grotesk numbers + system font, SVG battery ring, black tiles with coloured text at night; no blur/transparency (A7 GPU)
 ├── kiosk-ios27.html                # Kiosk styled after modern iOS (iOS 26/27 "Liquid Glass"), Safari 12 / iPad Air 1 compatible: same markup, layout, data logic and ES2017-safe JS as kiosk.html (bento tiles, battery ring, winter motif) — only the CSS differs: tinted translucent glass tiles (rgba `--tile` + `--gloss`/`--edge`, light -webkit-backdrop-filter), gradient background, SF Pro system font, dark glass at night; NO flex gap / clamp() / inset shorthand
 ├── scripts/
@@ -28,6 +29,7 @@ home_dashboard/
 │   ├── publish_data.sh             # Publishes data/*.json to the "data" branch
 │   └── local/                      # Home server (ACTIVE — the dashboard reads from it, see HOMESERVER.md)
 │       ├── run.py                  # Runner: schedule copied from pickWorkflows(), per-source flock, `daemon` / `once` / `plan`
+│       ├── history.py              # Long-term history: after every runner batch stores selected values of netatmo/growatt/meteostanice/tuya JSON into SQLite ($HD_HOME/history.sqlite) and rewrites daily summaries to DATA_DIR/history.json; `import-git` backfills from the data branch's git history (Jun–Dec 2026); `metrics` / `show <metric>`
 │       ├── notify.py               # Push alerts (ntfy / Pushover) from the local JSON: CO2, noise, gate/garage open > N min (off by default), frost forecast, low FVE battery, school event tomorrow; state-change only + hysteresis, quiet hours; called by run.py after every slot; `test` / `check --dry-run` / `status`
 │       ├── server.py               # stdlib HTTP server on 127.0.0.1: GET /data/<x>.json, POST /refresh (3 min guard), GET /healthz
 │       └── status.py               # Read-only terminal overview of everything launchd runs on the Mac: all `local.*` agents (other projects too) + per-source last/next run; `--watch`
@@ -258,6 +260,9 @@ Rollback: re-enable the workflows + the Worker cron and set
 `/api/data/*` carry `X-Data-Source: github|home|github-fallback`. The runner's
 schedule must be kept identical to `pickWorkflows()` (check with
 `run.py plan --day …`). Full procedure: `HOMESERVER.md`.
+Long-term history (`scripts/local/history.py` → `history.json`, shown by
+`history.html`) also exists only on the home server; it is served through
+the existing `/api/data/` proxy, no Cloudflare change.
 Push alerts (`scripts/local/notify.py`) exist only on the home server: off
 unless `NTFY_TOPIC` or `PUSHOVER_TOKEN`+`PUSHOVER_USER` is set in `env`; when
 on, the runner additionally fetches `NOTIFY_WATCH_SOURCES` (netatmo)
@@ -568,6 +573,29 @@ additionally computes `sum_rain_8` (rain over the last 8 h, via
 `sum_rain_1` — Netatmo itself only provides 1 h and 24 h sums. `noise` is a
 24 h history (unix time, dB) for the noise graph. The encrypted rotating refresh token lives next to it
 as `netatmo_token.enc` (on the `data` branch only).
+
+### `history.json` (home server only)
+```json
+{
+  "updated": "2026-12-19T09:55:00+00:00",
+  "error": null,
+  "days": ["2026-06-09", "…", "2026-12-19"],
+  "series": {
+    "growatt:TPJ5CMF0AZ:today_kwh": {"kind": "counter", "v": [null, 21.4, "…"]},
+    "netatmo:Outdoor Module:Temperature": {"kind": "gauge", "min": [], "max": [], "avg": []}
+  }
+}
+```
+Written by `scripts/local/history.py` (not a fetch script, no workflow, no
+seed in `data/`). `days` is a continuous Europe/Prague calendar (up to 800
+days); every series array is aligned to it, `null` = no data that day.
+Metric keys are `source:device:quantity` (Netatmo module name, Growatt SN,
+empty device for meteostanice). `counter` = quantity reset at midnight
+(`today_*_kwh`, `sum_rain_24`, meteostanice `precipitation`): the day's max,
+ignoring the first 30 min; `gauge` = daily min/max/avg. `grid_w` is signed
+(+ export, − import). Tuya `open`, `total_kwh`, `Rain`, `sum_rain_1` are
+stored in SQLite but not exported. `history.html` picks series by pattern
+(indoor Netatmo module = the one with CO2).
 
 ### `data/mstodo.json`
 ```json

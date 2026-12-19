@@ -421,6 +421,15 @@ zůstanou), znovu spustit `bash deploy/macos/install.sh`.
   merge změn ve `scripts/`:
   `cd ~/src/home_dashboard && git pull && bash deploy/macos/install.sh`
   (aktualizuje závislosti a restartuje agenty).
+- **Historie** (`scripts/local/history.py`): runner po každé dávce uloží
+  vybrané hodnoty Netatmo, Growatt, meteostanice a Tuya do SQLite
+  (`~/Library/Application Support/home_dashboard/history.sqlite`) a přepočte
+  denní souhrny do `data/history.json`, který zobrazuje stránka
+  `history.html` (odkaz v sekci Growatt). Jednorázové zpětné naplnění
+  z historie větve `data` (červen–prosinec 2026, pár sekund):
+  `git fetch origin data && python3 scripts/local/history.py import-git`.
+  Přehled metrik `history.py metrics`, jedna řada `history.py show <metrika>`.
+  Databázi lze smazat (přijde se jen o historii); zálohovat ji stojí za to.
 - **Upozornění** (`scripts/local/notify.py`): push zprávy přes ntfy nebo
   Pushover — CO2 > 1500 ppm, hluk > 65 dB, předpověď mrazu, baterie FVE ≤ 15 %, zítřejší
   akce ZŠ (od 18:00); brána/garáž otevřená > N min (připomenutí, pak
@@ -440,7 +449,10 @@ zůstanou), znovu spustit `bash deploy/macos/install.sh`.
   `state/<zdroj>_token.enc`, `run.py once <zdroj>`.
 - **Expirace**: service token Access (kalendář!), MS refresh token ~90 dní
   nečinnosti (běží každé 2 h, takže se průběžně obnovuje).
-- **Záloha**: nic kritického — data se obnoví dalším během, tokeny ze seedů.
+- **Záloha**: data se obnoví dalším během, tokeny ze seedů. Jediné, co se
+  znovu nevytvoří, je `history.sqlite` (dlouhodobá historie) — ta patří
+  do Time Machine (historie před 19. 12. 2026 jde kdykoli znovu
+  naimportovat z větve `data`).
   Konfiguraci `env` si ulož do správce hesel.
 
 ## 8. Další kroky (mimo rozsah této přípravy)
